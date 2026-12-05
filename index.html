@@ -383,6 +383,9 @@
         <button type="button" role="tab" id="trackBtnDc" data-track="dc" aria-selected="true" class="track-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dcBlue text-white whitespace-nowrap transition">
           DC 2025 →
         </button>
+        <button type="button" role="tab" id="trackBtnDc1990" data-track="dc1990" aria-selected="false" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white whitespace-nowrap transition">
+          DC 1990s →
+        </button>
         <button type="button" role="tab" id="trackBtnMarvel1990" data-track="marvel1990" aria-selected="false" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:text-white whitespace-nowrap transition">
           Marvel 1990s →
         </button>
@@ -1288,6 +1291,616 @@
     ];
 
     // =========================================================================
+    // DC 1990s ONWARDS — key arcs only, single issues, cover-dated 1990.
+    // Ids are stable (d90-). Do not reorder issues inside an entry: ticks
+    // and future covers use the position. Chapters cover-dated 1991 are
+    // left for the next year. Storage key is separate from the 2025 DC track.
+    // =========================================================================
+    const DC_1990_DATA = [
+      {
+        id: "d90-01",
+        order: 1,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Going into 1990",
+        subtitle: "Superman (1987) #39–40, Adventures of Superman #462–463, Action Comics #649–650",
+        whatYouNeedToKnow: "This is the post-Crisis DC Universe. Clark has not told Lois his secret, Jason Todd is dead, and Tim Drake is not Robin yet. The League is still the lighter Giffen and DeMatteis team. These issues are Clark leaving the Planet for Newstime, with Brainiac still on Luthor.",
+        issues: ["Superman #39", "Adventures of Superman #462", "Action Comics #649", "Superman #40", "Adventures of Superman #463", "Action Comics #650"],
+        coverTheme: { bg1: "#1D4ED8", bg2: "#7F1D1D", accent: "#FDE047", badge: "1990", icon: "🦸" },
+        ultraSearch: "Superman 39"
+      },
+      {
+        id: "d90-02",
+        order: 2,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Legends of the Dark Knight: Shaman",
+        subtitle: "The 1990 chapters · #1 and #2 are cover-dated 1989",
+        whatYouNeedToKnow: "The last three chapters of Shaman, the opening Legends of the Dark Knight story, set early in Batman's career. Issues #1 and #2 are cover-dated 1989 and are not listed. Read #3, #4 and #5 before the later Batman tales.",
+        issues: ["Legends of the Dark Knight #3", "Legends of the Dark Knight #4", "Legends of the Dark Knight #5"],
+        coverTheme: { bg1: "#111827", bg2: "#1F2937", accent: "#FDE047", badge: "1990", icon: "🦇" },
+        ultraSearch: "Legends of the Dark Knight Shaman"
+      },
+      {
+        id: "d90-03",
+        order: 3,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Batman: Crimesmith",
+        subtitle: "Batman #443–444 · January and February 1990",
+        whatYouNeedToKnow: "A two-part Batman story from the start of 1990. A new criminal called the Crimesmith is the problem. Bruce is still working without a Robin. Read Batman #443 and #444 together.",
+        issues: ["Batman #443", "Batman #444"],
+        coverTheme: { bg1: "#0F172A", bg2: "#172554", accent: "#FDE047", badge: "1990", icon: "🦇" },
+        ultraSearch: "Batman 443"
+      },
+      {
+        id: "d90-04",
+        order: 4,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Detective Comics: Snow and Ice",
+        subtitle: "Detective Comics #610–611 · a Penguin story, not the Penguin Affair",
+        whatYouNeedToKnow: "A Penguin two-parter in Detective Comics, Ode to a Penguin and Bird of Ill Omen. It is not the Penguin Affair, which comes later in the year. Read Detective Comics #610 and #611.",
+        issues: ["Detective Comics #610", "Detective Comics #611"],
+        coverTheme: { bg1: "#0C4A6E", bg2: "#111827", accent: "#7DD3FC", badge: "1990", icon: "🐧" },
+        ultraSearch: "Detective Comics 610"
+      },
+      {
+        id: "d90-05",
+        order: 5,
+        era: "Wonder Woman",
+        format: "Single Issues",
+        title: "Wonder Woman: Eris",
+        subtitle: "Wonder Woman (1987) #38–41 · George Perez and Mindy Newell",
+        whatYouNeedToKnow: "George Perez is still guiding Wonder Woman, with the Amazons and Hermes around her. Eris is the threat in this opening stretch, and Lois Lane guests in #38. Read #38 to #41. Issue #37 is cover-dated December 1989.",
+        issues: ["Wonder Woman #38", "Wonder Woman #39", "Wonder Woman #40", "Wonder Woman #41"],
+        coverTheme: { bg1: "#9F1239", bg2: "#1E1B4B", accent: "#FDE68A", badge: "1990", icon: "⚔️" },
+        ultraSearch: "Wonder Woman 38"
+      },
+      {
+        id: "d90-06",
+        order: 6,
+        era: "Justice League",
+        format: "Single Issues",
+        title: "Justice League: The Embassies",
+        subtitle: "America #34–39, Europe #10–14, and the International Special",
+        whatYouNeedToKnow: "The Giffen and DeMatteis Justice League is still the funny team, with embassies in America and Europe. These issues run from January into June, before The Extremist Vector. America #37 and Europe #13 are the Furballs pair, so they sit together.",
+        issues: ["Justice League America #34", "Justice League Europe #10", "Justice League America #35", "Justice League Europe #11", "Justice League International Special #1", "Justice League America #36", "Justice League Europe #12", "Justice League America #37", "Justice League Europe #13", "Justice League America #38", "Justice League Europe #14", "Justice League America #39"],
+        coverTheme: { bg1: "#1E3A8A", bg2: "#090D16", accent: "#F8FAFC", badge: "1990", icon: "🛡️" },
+        ultraSearch: "Justice League America 34"
+      },
+      {
+        id: "d90-07",
+        order: 7,
+        era: "Titans",
+        format: "Single Issues",
+        title: "New Titans: The Scourge",
+        subtitle: "New Titans #62–65 · also called the Titan Plague",
+        whatYouNeedToKnow: "A creature called the Scourge is infecting people, and the trouble pulls Deathstroke back towards the Titans. Tim Drake passes through #65. Nightwing is not leading the team here. Read New Titans #62 to #65.",
+        issues: ["New Titans #62", "New Titans #63", "New Titans #64", "New Titans #65"],
+        coverTheme: { bg1: "#4C1D95", bg2: "#111827", accent: "#C4B5FD", badge: "1990", icon: "👥" },
+        ultraSearch: "New Titans 62"
+      },
+      {
+        id: "d90-08",
+        order: 8,
+        era: "Doom Patrol",
+        format: "Single Issues",
+        title: "Doom Patrol: The Kingdom of No",
+        subtitle: "Doom Patrol (1987) #29 · last 1990 chapter of the painting story",
+        whatYouNeedToKnow: "The last chapter of The Painting That Ate Paris. A painting has swallowed the city, and Mr Nobody's Brotherhood of Dada is in the middle of it. Issues #26 to #28 are cover-dated 1989. This book is suggested for mature readers.",
+        issues: ["Doom Patrol #29"],
+        coverTheme: { bg1: "#9A3412", bg2: "#1C1917", accent: "#FDBA74", badge: "1990", icon: "🖼️" },
+        ultraSearch: "Doom Patrol 29"
+      },
+      {
+        id: "d90-09",
+        order: 9,
+        era: "Legion",
+        format: "Single Issues",
+        title: "Legion: Five Years Later",
+        subtitle: "Legion of Super-Heroes (1989) #3–13 · the 1990 issues",
+        whatYouNeedToKnow: "The Five Years Later Legion. The team has broken up, and the 30th century is a harder place. Issues #1 and #2 are cover-dated 1989. These are #3 to #13, including the origin story, Laurel's Story and Roxxas Strikes. The 1990 annual is not listed.",
+        issues: ["Legion of Super-Heroes #3", "Legion of Super-Heroes #4", "Legion of Super-Heroes #5", "Legion of Super-Heroes #6", "Legion of Super-Heroes #7", "Legion of Super-Heroes #8", "Legion of Super-Heroes #9", "Legion of Super-Heroes #10", "Legion of Super-Heroes #11", "Legion of Super-Heroes #12", "Legion of Super-Heroes #13"],
+        coverTheme: { bg1: "#312E81", bg2: "#1E1B4B", accent: "#A5B4FC", badge: "1990", icon: "🚀" },
+        ultraSearch: "Legion of Super-Heroes 4"
+      },
+      {
+        id: "d90-10",
+        order: 10,
+        era: "The Flash",
+        format: "Single Issues",
+        title: "The Flash: White Out to the Edge",
+        subtitle: "The Flash (1987) #34–38 · Wally West",
+        whatYouNeedToKnow: "Wally West is the Flash, still finding his feet in the job Barry Allen left behind. Issue #34 is White Out and #35 is Behold the Turtle. Issues #36 and #38 are both called Running on the Edge, with #37 between them.",
+        issues: ["The Flash #34", "The Flash #35", "The Flash #36", "The Flash #37", "The Flash #38"],
+        coverTheme: { bg1: "#B91C1C", bg2: "#7F1D1D", accent: "#FDE047", badge: "1990", icon: "⚡" },
+        ultraSearch: "The Flash 34"
+      },
+      {
+        id: "d90-11",
+        order: 11,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Superman: Day of the Krypton Man",
+        subtitle: "March and April 1990 · six issues across the three books",
+        whatYouNeedToKnow: "An ancient Kryptonian device, the Eradicator, starts pulling Superman away from Clark Kent. He grows colder while Lobo, Maxima and a warrior called Draaga arrive. His friends try to reach the man inside. Read these six issues in order.",
+        issues: ["Superman #41", "Adventures of Superman #464", "Action Comics #651", "Superman #42", "Adventures of Superman #465", "Action Comics #652"],
+        coverTheme: { bg1: "#1E3A8A", bg2: "#450A0A", accent: "#FDE047", badge: "1990", icon: "🧊" },
+        ultraSearch: "Day of the Krypton Man"
+      },
+      {
+        id: "d90-12",
+        order: 12,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Batman: When the Earth Dies",
+        subtitle: "Batman #445–447 · March to May 1990",
+        whatYouNeedToKnow: "When the Earth Dies is a three-part Batman story from spring 1990, and Bruce is still without a Robin. Read Batman #445, #446 and #447 together. It sits after Crimesmith and before the Penguin Affair.",
+        issues: ["Batman #445", "Batman #446", "Batman #447"],
+        coverTheme: { bg1: "#14532D", bg2: "#111827", accent: "#86EFAC", badge: "1990", icon: "🌍" },
+        ultraSearch: "Batman 445"
+      },
+      {
+        id: "d90-13",
+        order: 13,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Detective Comics: Cats, Trash, Street Demonz",
+        subtitle: "Detective Comics #612–614 · three single issues",
+        whatYouNeedToKnow: "Three single Detective Comics issues from the spring, between Snow and Ice and the Penguin Affair. They are Cats, Trash and Street Demonz. They are listed in order, and they are not one continued story.",
+        issues: ["Detective Comics #612", "Detective Comics #613", "Detective Comics #614"],
+        coverTheme: { bg1: "#1F2937", bg2: "#111827", accent: "#FDBA74", badge: "1990", icon: "🦇" },
+        ultraSearch: "Detective Comics 612"
+      },
+      {
+        id: "d90-14",
+        order: 14,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Legends of the Dark Knight: Gothic",
+        subtitle: "Grant Morrison and Klaus Janson · #6–10 · April to August 1990",
+        whatYouNeedToKnow: "Grant Morrison and Klaus Janson. Gotham's mob bosses are being hunted by someone from their past, and they turn to Batman. This is Legends of the Dark Knight #6 to #10, cover-dated April to August 1990.",
+        issues: ["Legends of the Dark Knight #6", "Legends of the Dark Knight #7", "Legends of the Dark Knight #8", "Legends of the Dark Knight #9", "Legends of the Dark Knight #10"],
+        coverTheme: { bg1: "#1C1917", bg2: "#44403C", accent: "#FDE68A", badge: "1990", icon: "🕯️" },
+        ultraSearch: "Batman Gothic"
+      },
+      {
+        id: "d90-15",
+        order: 15,
+        era: "Doom Patrol",
+        format: "Single Issues",
+        title: "Doom Patrol: Decreator",
+        subtitle: "Doom Patrol #30–33 · no issue cover-dated February 1990",
+        whatYouNeedToKnow: "Grant Morrison's next Doom Patrol story. The issues are Going Underground, The Word Made Flesh, Decreator and The Puppet Theatre. Read #30 to #33. There is no Doom Patrol issue cover-dated February 1990.",
+        issues: ["Doom Patrol #30", "Doom Patrol #31", "Doom Patrol #32", "Doom Patrol #33"],
+        coverTheme: { bg1: "#44403C", bg2: "#1C1917", accent: "#E7E5E4", badge: "1990", icon: "📖" },
+        ultraSearch: "Doom Patrol 30"
+      },
+      {
+        id: "d90-16",
+        order: 16,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Superman: After the Eradicator",
+        subtitle: "May 1990 · Superman #43, Adventures #466, Action #653",
+        whatYouNeedToKnow: "Superman is himself again, and the spring's mess still needs clearing up. A space-shuttle crew runs into trouble tied to LexCorp, and someone who suspects Clark's secret makes a dangerous choice. These three issues lead into Batman's visit.",
+        issues: ["Superman #43", "Adventures of Superman #466", "Action Comics #653"],
+        coverTheme: { bg1: "#1D4ED8", bg2: "#0F172A", accent: "#93C5FD", badge: "1990", icon: "🚀" },
+        ultraSearch: "Superman 43"
+      },
+      {
+        id: "d90-17",
+        order: 17,
+        era: "Wonder Woman",
+        format: "Single Issues",
+        title: "Wonder Woman: The Silver Swan",
+        subtitle: "Wonder Woman #42–43 · May and June 1990",
+        whatYouNeedToKnow: "The Silver Swan returns for two issues, The Silver Wing of Terror and The Armageddon Aria. George Perez and Mindy Newell are still the writers. Read Wonder Woman #42 and #43 together.",
+        issues: ["Wonder Woman #42", "Wonder Woman #43"],
+        coverTheme: { bg1: "#831843", bg2: "#1E1B4B", accent: "#F9A8D4", badge: "1990", icon: "🦢" },
+        ultraSearch: "Wonder Woman 42"
+      },
+      {
+        id: "d90-18",
+        order: 18,
+        era: "Titans",
+        format: "Single Issues",
+        title: "New Titans: Eric Forrester",
+        subtitle: "New Titans #66–67 · May and July 1990",
+        whatYouNeedToKnow: "Two issues about Raven and a S.T.A.R. Labs man named Eric Forrester, who is not what he seems. Nightwing is still mostly away from the team. Read New Titans #66 and #67.",
+        issues: ["New Titans #66", "New Titans #67"],
+        coverTheme: { bg1: "#4C1D95", bg2: "#3B0764", accent: "#E9D5FF", badge: "1990", icon: "💜" },
+        ultraSearch: "New Titans 66"
+      },
+      {
+        id: "d90-19",
+        order: 19,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Superman: Dark Knight Over Metropolis",
+        subtitle: "June 1990 · Superman #44, Adventures #467, Action #654",
+        whatYouNeedToKnow: "Batman comes to Metropolis because a green ring has turned up in Gotham, and Luthor's kryptonite ring is missing. Intergang is still hunting people close to Clark and Lois. Read Superman #44, Adventures of Superman #467 and Action Comics #654.",
+        issues: ["Superman #44", "Adventures of Superman #467", "Action Comics #654"],
+        coverTheme: { bg1: "#1E3A8A", bg2: "#111827", accent: "#FDE047", badge: "1990", icon: "🦇" },
+        ultraSearch: "Dark Knight Over Metropolis"
+      },
+      {
+        id: "d90-20",
+        order: 20,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Batman: The Penguin Affair",
+        subtitle: "Batman #448, Detective Comics #615, Batman #449",
+        whatYouNeedToKnow: "The Penguin Affair crosses Batman and Detective Comics. Read Batman #448, then Detective Comics #615, then Batman #449. The earlier Snow and Ice story is a different Penguin tale.",
+        issues: ["Batman #448", "Detective Comics #615", "Batman #449"],
+        coverTheme: { bg1: "#0F172A", bg2: "#1E293B", accent: "#FDE047", badge: "1990", icon: "🐧" },
+        ultraSearch: "Batman 448"
+      },
+      {
+        id: "d90-21",
+        order: 21,
+        era: "Green Lantern",
+        format: "Single Issues",
+        title: "Green Lantern: Emerald Dawn",
+        subtitle: "The 1990 chapters · #1 is cover-dated December 1989",
+        whatYouNeedToKnow: "Hal Jordan's post-Crisis origin. These are the chapters cover-dated January to May 1990. Issue #1 is December 1989 and is not listed. Read #2 to #6 before the new Green Lantern monthly, which is the next story.",
+        issues: ["Green Lantern: Emerald Dawn #2", "Green Lantern: Emerald Dawn #3", "Green Lantern: Emerald Dawn #4", "Green Lantern: Emerald Dawn #5", "Green Lantern: Emerald Dawn #6"],
+        coverTheme: { bg1: "#14532D", bg2: "#052E16", accent: "#86EFAC", badge: "1990", icon: "💚" },
+        ultraSearch: "Green Lantern Emerald Dawn"
+      },
+      {
+        id: "d90-22",
+        order: 22,
+        era: "Green Lantern",
+        format: "Single Issues",
+        title: "Green Lantern: Down to Earth",
+        subtitle: "Green Lantern (1990) #1–7 · #8 is cover-dated January 1991",
+        whatYouNeedToKnow: "Gerard Jones and Pat Broderick's new Green Lantern series. Hal is trying to live without the Justice League, Guy Gardner will not leave him alone, and John Stewart is on Oa, where the last Guardian is slipping. Issue #8, the January 1991 conclusion, is not listed.",
+        issues: ["Green Lantern #1", "Green Lantern #2", "Green Lantern #3", "Green Lantern #4", "Green Lantern #5", "Green Lantern #6", "Green Lantern #7"],
+        coverTheme: { bg1: "#166534", bg2: "#052E16", accent: "#4ADE80", badge: "1990", icon: "💚" },
+        ultraSearch: "Green Lantern 1 1990"
+      },
+      {
+        id: "d90-23",
+        order: 23,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Detective Comics: Stone Killer",
+        subtitle: "Detective Comics #616–617 · June and July 1990",
+        whatYouNeedToKnow: "Two single Detective Comics issues, Stone Killer and A Clash of Symbols, cover-dated June and July 1990. They sit between the Penguin Affair and Rite of Passage. They are not confirmed as one continued story.",
+        issues: ["Detective Comics #616", "Detective Comics #617"],
+        coverTheme: { bg1: "#1F2937", bg2: "#0F172A", accent: "#CBD5E1", badge: "1990", icon: "🦇" },
+        ultraSearch: "Detective Comics 616"
+      },
+      {
+        id: "d90-24",
+        order: 24,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Batman: Wildcard",
+        subtitle: "Batman #450–451 · the Joker, July 1990",
+        whatYouNeedToKnow: "The Joker has been silent since Jason Todd died. Wildcard and Judgements, Batman #450 and #451, ask whether that silence is over. Read the two issues together. This is not a Legends of the Dark Knight story.",
+        issues: ["Batman #450", "Batman #451"],
+        coverTheme: { bg1: "#4C1D95", bg2: "#14532D", accent: "#FDE047", badge: "1990", icon: "🃏" },
+        ultraSearch: "Batman 450"
+      },
+      {
+        id: "d90-25",
+        order: 25,
+        era: "Doom Patrol",
+        format: "Single Issues",
+        title: "Doom Patrol: The Soul of a New Machine",
+        subtitle: "Doom Patrol #34 · July 1990",
+        whatYouNeedToKnow: "A single issue, The Soul of a New Machine. It is about Robotman, Cliff Steele, and a new body. The next Doom Patrol story is where Danny the Street comes in. Still suggested for mature readers.",
+        issues: ["Doom Patrol #34"],
+        coverTheme: { bg1: "#B45309", bg2: "#1C1917", accent: "#FDE68A", badge: "1990", icon: "🤖" },
+        ultraSearch: "Doom Patrol 34"
+      },
+      {
+        id: "d90-26",
+        order: 26,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Superman: Smallville and the Club",
+        subtitle: "July 1990 · Superman #45, Adventures #468, Action #655",
+        whatYouNeedToKnow: "A quieter month. Clark tries to put things right in Smallville, a survivor of the shuttle disaster is not as gone as he seemed, and Jimmy Olsen is spending time at a new nightclub that will not stay quiet.",
+        issues: ["Superman #45", "Adventures of Superman #468", "Action Comics #655"],
+        coverTheme: { bg1: "#1E40AF", bg2: "#172554", accent: "#FDE047", badge: "1990", icon: "🌾" },
+        ultraSearch: "Superman 45"
+      },
+      {
+        id: "d90-27",
+        order: 27,
+        era: "World's Finest",
+        format: "Single Issues",
+        title: "World's Finest",
+        subtitle: "Dave Gibbons and Steve Rude · #1–3 · July to September 1990",
+        whatYouNeedToKnow: "A three-issue 1990 mini by Dave Gibbons and Steve Rude. Superman and Batman share a case. Lex Luthor and the Joker are part of #1, whose story is called Worlds Apart. Read #1, #2 and #3.",
+        issues: ["World's Finest #1", "World's Finest #2", "World's Finest #3"],
+        coverTheme: { bg1: "#1D4ED8", bg2: "#111827", accent: "#FDE047", badge: "1990", icon: "🤝" },
+        ultraSearch: "World's Finest 1990"
+      },
+      {
+        id: "d90-28",
+        order: 28,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Detective Comics: Rite of Passage",
+        subtitle: "Alan Grant and Norm Breyfogle · #618–621",
+        whatYouNeedToKnow: "Tim Drake's parents are in danger a long way from Gotham. This is the story that tests whether Tim belongs at Batman's side. Read Detective Comics #618 to #621. The Robin mini-series that follows is cover-dated 1991.",
+        issues: ["Detective Comics #618", "Detective Comics #619", "Detective Comics #620", "Detective Comics #621"],
+        coverTheme: { bg1: "#7F1D1D", bg2: "#111827", accent: "#FCA5A5", badge: "1990", icon: "🪶" },
+        ultraSearch: "Detective Comics 618"
+      },
+      {
+        id: "d90-29",
+        order: 29,
+        era: "The Flash",
+        format: "Single Issues",
+        title: "The Flash: The Middle of 1990",
+        subtitle: "The Flash #39–42",
+        whatYouNeedToKnow: "Four Flash issues from the middle of 1990: The End of Everything, Philosopher's Stone, Elemental Conflict and Mechanical Difficulty. Wally West is still the Flash. Read #39 to #42 in order.",
+        issues: ["The Flash #39", "The Flash #40", "The Flash #41", "The Flash #42"],
+        coverTheme: { bg1: "#991B1B", bg2: "#450A0A", accent: "#FDE68A", badge: "1990", icon: "⚡" },
+        ultraSearch: "The Flash 39"
+      },
+      {
+        id: "d90-30",
+        order: 30,
+        era: "Titans",
+        format: "Single Issues",
+        title: "New Titans: The Royal Flush Gang",
+        subtitle: "New Titans #68–69 · July and September 1990",
+        whatYouNeedToKnow: "The Titans take on the Royal Flush Gang. It is a two-issue story, New Titans #68 and #69, cover-dated July and September 1990. Nightwing's team is still finding its shape in this stretch of the book.",
+        issues: ["New Titans #68", "New Titans #69"],
+        coverTheme: { bg1: "#6B21A8", bg2: "#1E1B4B", accent: "#F0ABFC", badge: "1990", icon: "♠️" },
+        ultraSearch: "New Titans 68"
+      },
+      {
+        id: "d90-31",
+        order: 31,
+        era: "Justice League",
+        format: "Single Issues",
+        title: "Justice League Europe: The Extremist Vector",
+        subtitle: "Justice League Europe #15–19 · June to October 1990",
+        whatYouNeedToKnow: "The Extremist Vector is a five-part Justice League Europe story. Read #15 to #19. Breakdowns, the crossover that shakes the League apart, is 1991 and is not in this list.",
+        issues: ["Justice League Europe #15", "Justice League Europe #16", "Justice League Europe #17", "Justice League Europe #18", "Justice League Europe #19"],
+        coverTheme: { bg1: "#1E3A8A", bg2: "#7F1D1D", accent: "#FDE68A", badge: "1990", icon: "🇪🇺" },
+        ultraSearch: "Justice League Europe 15"
+      },
+      {
+        id: "d90-32",
+        order: 32,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Batman: Dark Knight, Dark City",
+        subtitle: "Peter Milligan and Kieron Dwyer · Batman #452–454",
+        whatYouNeedToKnow: "Peter Milligan and Kieron Dwyer. The Riddler leads Batman through a darker kind of puzzle. Read Batman #452 to #454. Later Detective Comics chapters of this story are cover-dated 1991 and are not listed.",
+        issues: ["Batman #452", "Batman #453", "Batman #454"],
+        coverTheme: { bg1: "#18181B", bg2: "#3F0D12", accent: "#FCA5A5", badge: "1990", icon: "❓" },
+        ultraSearch: "Dark Knight Dark City"
+      },
+      {
+        id: "d90-33",
+        order: 33,
+        era: "Doom Patrol",
+        format: "Single Issues",
+        title: "Doom Patrol: Down Paradise Way",
+        subtitle: "Doom Patrol #35–37 · August to October 1990",
+        whatYouNeedToKnow: "Down Paradise Way brings in Danny the Street, a living street that shelters people who do not fit anywhere else. Read Doom Patrol #35, #36 and #37. Flex Mentallo's origin issue is #42, in 1991, and is not listed.",
+        issues: ["Doom Patrol #35", "Doom Patrol #36", "Doom Patrol #37"],
+        coverTheme: { bg1: "#0F766E", bg2: "#134E4A", accent: "#99F6E4", badge: "1990", icon: "🛣️" },
+        ultraSearch: "Doom Patrol 35"
+      },
+      {
+        id: "d90-34",
+        order: 34,
+        era: "Wonder Woman",
+        format: "Single Issues",
+        title: "Wonder Woman: Caged, Legacy, Chalk Drawings",
+        subtitle: "Wonder Woman #44–46 · July to September 1990",
+        whatYouNeedToKnow: "Three Wonder Woman issues between the Silver Swan and Circe: Caged, Legacy and Chalk Drawings. George Perez is still plotting the book, with Mindy Newell. Read #44, #45 and #46 in that order.",
+        issues: ["Wonder Woman #44", "Wonder Woman #45", "Wonder Woman #46"],
+        coverTheme: { bg1: "#9F1239", bg2: "#4C0519", accent: "#FECDD3", badge: "1990", icon: "🕊️" },
+        ultraSearch: "Wonder Woman 44"
+      },
+      {
+        id: "d90-35",
+        order: 35,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Superman: Terra-Man in Smallville",
+        subtitle: "August 1990 · Superman #46 and Adventures of Superman #469",
+        whatYouNeedToKnow: "Superman #46 introduces a new Terra-Man, and Clark and Lois finally get some time in Smallville. Adventures of Superman #469 stays with that trip. The Soul Search story starts in the next entry.",
+        issues: ["Superman #46", "Adventures of Superman #469"],
+        coverTheme: { bg1: "#854D0E", bg2: "#1E3A8A", accent: "#FDE68A", badge: "1990", icon: "🤠" },
+        ultraSearch: "Superman 46"
+      },
+      {
+        id: "d90-36",
+        order: 36,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Superman: Soul Search",
+        subtitle: "Action Comics #656, Superman #47, Adventures of Superman #470",
+        whatYouNeedToKnow: "A demon called Blaze has a claim on souls close to Jimmy Olsen, and Superman has to go after them. Doctor Fate and Raven are glimpsed along the way. Read Action Comics #656, Superman #47 and Adventures of Superman #470.",
+        issues: ["Action Comics #656", "Superman #47", "Adventures of Superman #470"],
+        coverTheme: { bg1: "#7F1D1D", bg2: "#1C1917", accent: "#FDBA74", badge: "1990", icon: "🔥" },
+        ultraSearch: "Action Comics 656"
+      },
+      {
+        id: "d90-37",
+        order: 37,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Action Comics #657: The Toyman",
+        subtitle: "September 1990 · one issue",
+        whatYouNeedToKnow: "Luthor and Intergang cross paths with the Toyman. Superman follows the trail to an abandoned amusement park, and the technology on show has a whiff of Apokolips. This is Action Comics #657, one issue.",
+        issues: ["Action Comics #657"],
+        coverTheme: { bg1: "#1E3A8A", bg2: "#431407", accent: "#FDE047", badge: "1990", icon: "🧸" },
+        ultraSearch: "Action Comics 657"
+      },
+      {
+        id: "d90-38",
+        order: 38,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Superman: The Sinbad Contract",
+        subtitle: "October 1990 · Curt Swan · three issues",
+        whatYouNeedToKnow: "A three-issue story drawn by Curt Swan. A young man called Sinbad has a device that boosts power, and Luthor wants it. The heroes and Luthor do not see him the same way. Read Superman #48, Adventures of Superman #471 and Action Comics #658.",
+        issues: ["Superman #48", "Adventures of Superman #471", "Action Comics #658"],
+        coverTheme: { bg1: "#1D4ED8", bg2: "#0C4A6E", accent: "#7DD3FC", badge: "1990", icon: "🧞" },
+        ultraSearch: "Superman 48"
+      },
+      {
+        id: "d90-39",
+        order: 39,
+        era: "Justice League",
+        format: "Single Issues",
+        title: "Justice League America: The Rest of 1990",
+        subtitle: "Justice League America #40–45 · July to December",
+        whatYouNeedToKnow: "The rest of Justice League America's 1990, from Hell on Earth to A Date With Density, Part 2. That last part returns to Guy Gardner and Ice. Part 1 was issue #28, cover-dated July 1989, so it is not listed here.",
+        issues: ["Justice League America #40", "Justice League America #41", "Justice League America #42", "Justice League America #43", "Justice League America #44", "Justice League America #45"],
+        coverTheme: { bg1: "#1E40AF", bg2: "#172554", accent: "#BFDBFE", badge: "1990", icon: "🇺🇸" },
+        ultraSearch: "Justice League America 40"
+      },
+      {
+        id: "d90-40",
+        order: 40,
+        era: "Justice League",
+        format: "Single Issues",
+        title: "Justice League Europe: After the Vector",
+        subtitle: "Justice League Europe #20–21 · November and December 1990",
+        whatYouNeedToKnow: "Two Justice League Europe issues after The Extremist Vector. The team is back from that crisis and dealing with more earthly problems. Issue #20 is Rue Britannia and #21 is Blood, Sweat and Tabloids.",
+        issues: ["Justice League Europe #20", "Justice League Europe #21"],
+        coverTheme: { bg1: "#1E3A8A", bg2: "#082F49", accent: "#7DD3FC", badge: "1990", icon: "🇪🇺" },
+        ultraSearch: "Justice League Europe 20"
+      },
+      {
+        id: "d90-41",
+        order: 41,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Legends of the Dark Knight: Prey",
+        subtitle: "Doug Moench and Paul Gulacy · the 1990 chapters only",
+        whatYouNeedToKnow: "Set in Batman's early years, while James Gordon is still a captain and Gotham does not trust the Bat. Hugo Strange is the psychiatrist who will not leave him alone. Only #11 to #13 are cover-dated 1990. Issues #14 and #15 are 1991.",
+        issues: ["Legends of the Dark Knight #11", "Legends of the Dark Knight #12", "Legends of the Dark Knight #13"],
+        coverTheme: { bg1: "#1F2937", bg2: "#111827", accent: "#FDE68A", badge: "1990", icon: "🧠" },
+        ultraSearch: "Batman Prey"
+      },
+      {
+        id: "d90-42",
+        order: 42,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Detective Comics #622–624",
+        subtitle: "Dark Genesis, Death of Innocence, Bitter Victory",
+        whatYouNeedToKnow: "Three late-1990 Detective Comics issues: Dark Genesis, Death of Innocence and Bitter Victory. They are listed in order. They are not confirmed here as one continued story. Tim's tale continues in the next Batman entry.",
+        issues: ["Detective Comics #622", "Detective Comics #623", "Detective Comics #624"],
+        coverTheme: { bg1: "#0F172A", bg2: "#1E293B", accent: "#94A3B8", badge: "1990", icon: "🦇" },
+        ultraSearch: "Detective Comics 622"
+      },
+      {
+        id: "d90-43",
+        order: 43,
+        era: "Batman",
+        format: "Single Issues",
+        title: "Batman: Identity Crisis",
+        subtitle: "Batman #455–457 · not the 2004 miniseries",
+        whatYouNeedToKnow: "This is not the 2004 miniseries of the same name. Batman #455 to #457 are about Tim Drake, cover-dated October to December 1990. The Robin mini-series that continues his training is cover-dated 1991 and is not listed.",
+        issues: ["Batman #455", "Batman #456", "Batman #457"],
+        coverTheme: { bg1: "#111827", bg2: "#7F1D1D", accent: "#FDE047", badge: "1990", icon: "🎭" },
+        ultraSearch: "Batman 455"
+      },
+      {
+        id: "d90-44",
+        order: 44,
+        era: "Titans",
+        format: "Single Issues",
+        title: "New Titans #70: Clay Pigeons",
+        subtitle: "October 1990 · one issue",
+        whatYouNeedToKnow: "Deathstroke is at the centre of an uprising in San Miguel. This is one issue, New Titans #70, Clay Pigeons, cover-dated October 1990. Titans Hunt has not started yet.",
+        issues: ["New Titans #70"],
+        coverTheme: { bg1: "#7C2D12", bg2: "#1C1917", accent: "#FDBA74", badge: "1990", icon: "🎯" },
+        ultraSearch: "New Titans 70"
+      },
+      {
+        id: "d90-45",
+        order: 45,
+        era: "Titans",
+        format: "Single Issues",
+        title: "New Titans: Titans Hunt begins",
+        subtitle: "New Titans #71 only · the rest is cover-dated 1991",
+        whatYouNeedToKnow: "Titans Hunt starts here. The Wildebeest Society begins taking the team off the board, and Deathstroke is pulled in because it is personal. Only New Titans #71 is cover-dated 1990. The rest of the hunt is 1991.",
+        issues: ["New Titans #71"],
+        coverTheme: { bg1: "#3F0D12", bg2: "#111827", accent: "#FECACA", badge: "1990", icon: "🐾" },
+        ultraSearch: "New Titans 71"
+      },
+      {
+        id: "d90-46",
+        order: 46,
+        era: "The Flash",
+        format: "Single Issues",
+        title: "The Flash: Kilg%re and After",
+        subtitle: "The Flash #43–45 · October to December 1990",
+        whatYouNeedToKnow: "The Flash #43 is The Trouble With Kilg%re. Issue #44 is Balance Sheet and #45 is Dog Days. They close Wally West's cover-dated 1990. The Flash Special #1, from August, is not listed.",
+        issues: ["The Flash #43", "The Flash #44", "The Flash #45"],
+        coverTheme: { bg1: "#7F1D1D", bg2: "#0F172A", accent: "#FDE047", badge: "1990", icon: "💾" },
+        ultraSearch: "The Flash 43"
+      },
+      {
+        id: "d90-47",
+        order: 47,
+        era: "Wonder Woman",
+        format: "Single Issues",
+        title: "Wonder Woman: Circe Returns",
+        subtitle: "Wonder Woman #47–48 · October and November 1990",
+        whatYouNeedToKnow: "Circe returns in Wonder Woman #47 and #48, Common Ground and Fang and Claw. This is not War of the Gods. That crossover is 1991, and it is not in this list.",
+        issues: ["Wonder Woman #47", "Wonder Woman #48"],
+        coverTheme: { bg1: "#581C87", bg2: "#1E1B4B", accent: "#E9D5FF", badge: "1990", icon: "🐍" },
+        ultraSearch: "Wonder Woman 47"
+      },
+      {
+        id: "d90-48",
+        order: 48,
+        era: "Wonder Woman",
+        format: "Single Issues",
+        title: "Wonder Woman #49: Look Back in Wonder",
+        subtitle: "December 1990 · #50 is cover-dated January 1991",
+        whatYouNeedToKnow: "Look Back in Wonder is the December 1990 issue. Wonder Woman #50 is cover-dated January 1991 and is not listed. George Perez is still on the book. War of the Gods comes later.",
+        issues: ["Wonder Woman #49"],
+        coverTheme: { bg1: "#9F1239", bg2: "#111827", accent: "#FDE68A", badge: "1990", icon: "✨" },
+        ultraSearch: "Wonder Woman 49"
+      },
+      {
+        id: "d90-49",
+        order: 49,
+        era: "Doom Patrol",
+        format: "Single Issues",
+        title: "Doom Patrol: The Men from N.O.W.H.E.R.E.",
+        subtitle: "Doom Patrol #38–39 · #40 and #41 are 1991",
+        whatYouNeedToKnow: "The Men from N.O.W.H.E.R.E. want the world to be painfully ordinary, and Danny the Street is in their way. Only #38 and #39 are cover-dated 1990. Issues #40 and #41 are January and February 1991.",
+        issues: ["Doom Patrol #38", "Doom Patrol #39"],
+        coverTheme: { bg1: "#3F3F46", bg2: "#18181B", accent: "#E4E4E7", badge: "1990", icon: "🏠" },
+        ultraSearch: "Doom Patrol 38"
+      },
+      {
+        id: "d90-50",
+        order: 50,
+        era: "Superman",
+        format: "Single Issues",
+        title: "Superman: Krisis of the Krimson Kryptonite",
+        subtitle: "November and December 1990 · includes Will Payton's Starman #28",
+        whatYouNeedToKnow: "Mr Mxyzptlk gives Luthor a way to take Superman's powers without green kryptonite. Clark has to face Metropolis with nothing extra, and he asks Will Payton's Starman for help. Superman #50 is the extra-sized issue. The last two issues finish the month.",
+        issues: ["Superman #49", "Adventures of Superman #472", "Starman #28", "Action Comics #659", "Superman #50", "Adventures of Superman #473", "Action Comics #660"],
+        coverTheme: { bg1: "#991B1B", bg2: "#1E3A8A", accent: "#FCA5A5", badge: "1990", icon: "💎" },
+        ultraSearch: "Krisis of the Krimson Kryptonite"
+      }
+    ];
+
+
+    // =========================================================================
     // MARVEL 1990 — key arcs only, single issues, cover-dated 1990.
     // Ids are stable. Do not reorder issues inside an entry: ticks use position.
     // Chapters cover-dated 1991 are left for the next year.
@@ -1933,9 +2546,10 @@
     // Larger view = the same address with scale_avatar replaced by scale_medium.
     // Track names match TRACK_KEYS. A key is the same as a tick:
     // `${entryId}::${issueIndex}` (for example vol-03::0 is Absolute Batman #1).
-    // Refresh COVERS whenever issues are added, including Marvel 1991.
+    // Refresh COVERS whenever issues are added, including Marvel 1991
+    // and the DC 1990 track (dc1990 is empty until that refresh).
     // =========================================================================
-    const COVERS = {"base":"https://comicvine.gamespot.com/a/uploads/scale_avatar/","note":"thumb = base + value (104x160). For a bigger image swap scale_avatar for scale_medium.","tracks":{"dc":{"vol-01::0":"11/110017/9496465-wwww.jpg","vol-01::1":"11/110017/9496498-wwww.jpg","vol-01::2":"11/110017/9496466-wwww.jpg","vol-01::3":"11/110017/9509336-wwww.jpg","vol-01::4":"11/110017/9516463-wwww.jpg","vol-02::0":"11/110017/9546480-wwww.jpg","vol-02::1":"11/110017/9576351-wwww.jpg","vol-02::2":"11/110017/9604536-wwww.jpg","vol-02::3":"11/110017/9641489-wwww.jpg","vol-02::4":"11/110017/9668413-wwww.jpg","vol-03::0":"11/110017/9503379-wwww.jpg","vol-03::1":"11/110017/9534177-wwww.jpg","vol-03::2":"11/110017/9569010-wwww.jpg","vol-03::3":"11/110017/9590753-wwww.jpg","vol-03::4":"11/110017/9627063-wwww.jpg","vol-03::5":"11161/111615891/9663675-cover.jpg","vol-04::0":"11/110017/9516337-wwww.jpg","vol-04::1":"11/110017/9546452-wwww.jpg","vol-04::2":"11/110017/9576337-wwww.jpg","vol-04::3":"11/110017/9604481-wwww.jpg","vol-04::4":"11/110017/9641474-wwww.jpg","vol-04::5":"11/110017/9668385-wwww.jpg","vol-05::0":"11/110017/9528006-wwww.jpg","vol-05::1":"11/110017/9552733-wwww.jpg","vol-05::2":"11/110017/9584940-wwww.jpg","vol-05::3":"11/110017/9619516-wwww.jpg","vol-05::4":"11/110017/9655349-wwww.jpg","vol-05::5":"11/110017/9678026-wwww.jpg","vol-06::0":"11/110017/9516424-wwww.jpg","vol-06::1":"11/110017/9546470-wwww.jpg","vol-06::2":"11/110017/9576348-wwww.jpg","vol-06::3":"11/110017/9604527-wwww.jpg","vol-06::4":"11/110017/9641477-wwww.jpg","vol-06::5":"11161/111615891/9663749-cover.jpg","vol-06::6":"11/110017/9693780-wwww.jpg","vol-07::0":"11/110017/9503381-wwww.jpg","vol-07::1":"11/110017/9534183-wwww.jpg","vol-07::2":"11/110017/9561120-wwww.jpg","vol-07::3":"11/110017/9590759-wwww.jpg","vol-07::4":"11/110017/9627066-wwww.jpg","vol-07::5":"11/110017/9655356-wwww.jpg","vol-08::0":"11/110017/9516452-wwww.jpg","vol-08::1":"11/110017/9546483-wwww.jpg","vol-08::2":"11/110017/9569036-wwww.jpg","vol-08::3":"11/110017/9599495-wwww.jpg","vol-08::4":"11/110017/9634717-wwww.jpg","vol-08::5":"11161/111615891/9663836-cover.jpg","vol-09::0":"11/110017/9509310-wwww.jpg","vol-09::1":"11/110017/9539896-wwww.jpg","vol-09::2":"11/110017/9569020-wwww.jpg","vol-09::3":"11/110017/9604523-wwww.jpg","vol-09::4":"11/110017/9634708-wwww.jpg","vol-09::5":"11161/111615891/9663703-cover.jpg","vol-10::0":"11/110017/9528009-wwww.jpg","vol-10::1":"11/110017/9552737-wwww.jpg","vol-10::2":"11/110017/9584941-wwww.jpg","vol-10::3":"11/110017/9619517-wwww.jpg","vol-10::4":"11/110017/9648342-wwww.jpg","vol-10::5":"11/110017/9678027-wwww.jpg","vol-11::0":"11/110017/9516463-wwww.jpg","vol-11::1":"11/110017/9546489-wwww.jpg","vol-11::2":"11/110017/9576355-wwww.jpg","vol-11::3":"11/110017/9604541-wwww.jpg","vol-11::4":"11/110017/9641494-wwww.jpg","vol-11::5":"11/110017/9561135-wwww.jpg","vol-12::0":"11/110017/9503380-wwww.jpg","vol-12::1":"11/110017/9509303-wwww.jpg","vol-12::2":"11/110017/9149581-wwww.jpg","vol-13::0":"11/110017/9509336-wwww.jpg","vol-13::1":"11/110017/9539908-wwww.jpg","vol-13::2":"11/110017/9569042-wwww.jpg","vol-13::3":"11/110017/9604545-wwww.jpg","vol-13::4":"11/110017/9634722-wwww.jpg","vol-13::5":"11/110017/9668420-wwww.jpg","vol-14::0":"11/110017/9516427-wwww.jpg","vol-14::1":"11/110017/9546474-wwww.jpg","vol-14::2":"11161/111615891/9577474-cover.jpg","vol-14::3":"11/110017/9604530-wwww.jpg","vol-14::4":"11/110017/9641478-wwww.jpg","vol-14::5":"11/110017/9668406-wwww.jpg","vol-15::0":"11/110017/9509326-wwww.jpg","vol-15::1":"11/110017/9534194-wwww.jpg","vol-15::2":"11/110017/9561131-wwww.jpg","vol-15::3":"11/110017/9503386-wwww.jpg","vol-15::4":"11/110017/9599486-wwww.jpg","vol-16::0":"11/110017/9627070-wwww.jpg","vol-16::1":"11/110017/9655365-wwww.jpg","vol-16::2":"11/110017/9686333-wwww.jpg","vol-16::3":"11/110017/9720726-wwww.jpg","vol-16::4":"11/110017/9750583-wwww.jpg","vol-17::0":"11/110017/9569034-wwww.jpg","vol-17::1":"11/110017/9599493-wwww.jpg","vol-17::2":"11/110017/9634716-wwww.jpg","vol-17::3":"11161/111615891/9663835-cover.jpg","vol-17::4":"11/110017/9693781-wwww.jpg","vol-17::5":"11/110017/9727399-wwww.jpg","vol-18::0":"11/110017/9528021-wwww.jpg","vol-18::1":"11/110017/9552748-wwww.jpg","vol-18::2":"11/110017/9584951-wwww.jpg","vol-18::3":"11/110017/9619525-wwww.jpg","vol-18::4":"11/110017/9648351-wwww.jpg","vol-18::5":"11/110017/9678032-wwww.jpg","vol-19::0":"11/110017/9509332-wwww.jpg","vol-19::1":"11/110017/9539905-wwww.jpg","vol-19::2":"11/110017/9569173-wwww.jpg","vol-19::3":"11/110017/9599497-wwww.jpg","vol-19::4":"11/110017/9634721-wwww.jpg","vol-19::5":"11161/111615891/9663894-cover.jpg","vol-20::0":"11/110017/9584954-wwww.jpg","vol-20::1":"11/110017/9619526-wwww.jpg","vol-20::2":"11/110017/9648352-wwww.jpg","vol-20::3":"11/110017/9678034-wwww.jpg","vol-20::4":"11/110017/9713766-wwww.jpg","vol-20::5":"11/110017/9742830-wwww.jpg","vol-21::0":"11/110017/9534192-wwww.jpg","vol-21::1":"11/110017/9561127-wwww.jpg","vol-21::2":"11/110017/9599478-wwww.jpg","vol-21::3":"11/110017/9627068-wwww.jpg","vol-21::4":"11/110017/9655360-wwww.jpg","vol-22::0":"11/110017/9576353-wwww.jpg","vol-22::1":"11/110017/9606440-wwww.jpg","vol-22::2":"11/110017/9641492-wwww.jpg","vol-22::3":"11/110017/9668414-wwww.jpg","vol-22::4":"11/110017/9701833-wwww.jpg","vol-22::5":"11/110017/9736792-wwww.jpg","vol-23::0":"11/110017/9539903-wwww.jpg","vol-23::1":"11/110017/9569040-wwww.jpg","vol-23::2":"11/110017/9599496-wwww.jpg","vol-23::3":"11/110017/9634719-wwww.jpg","vol-23::4":"11161/111615891/9663852-cover.jpg","vol-23::5":"11/110017/9707932-wwww.jpg","vol-24::0":"11/110017/9569025-wwww.jpg","vol-24::1":"11/110017/9599480-wwww.jpg","vol-24::2":"11/110017/9634709-wwww.jpg","vol-24::3":"11161/111615891/9663704-cover.jpg","vol-24::4":"11/110017/9693777-wwww.jpg","vol-25::0":"11161/111615891/9663676-cover.jpg","vol-25::1":"11/110017/9693772-wwww.jpg","vol-25::2":"11/110017/9727389-wwww.jpg","vol-25::3":"11/110017/9755713-wwww.jpg","vol-25::4":"11/110017/9791783-wwww.jpg","vol-25::5":"11/110017/9831342-wwww.jpg","vol-26::0":"11/110017/9668384-wwww.jpg","vol-26::1":"11/110017/9701813-wwww.jpg","vol-26::2":"11/110017/9736784-wwww.jpg","vol-26::3":"11/110017/9761181-wwww.jpg","vol-26::4":"11/110017/9797803-wwww.jpg","vol-26::5":"11161/111615891/9842936-cover.jpg","vol-27::0":"11/110017/9678018-wwww.jpg","vol-27::1":"11/110017/9713759-wwww.jpg","vol-27::2":"11/110017/9742824-wwww.jpg","vol-27::3":"11/110017/9775177-wwww.jpg","vol-27::4":"11/110017/9813367-wwww.jpg","vol-27::5":"11/110017/9849665-wwww.jpg","vol-28::0":"11/110017/9693774-wwww.jpg","vol-28::1":"11/110017/9701832-wwww.jpg","vol-28::2":"11/110017/9727391-wwww.jpg","vol-28::3":"11/110017/9736791-wwww.jpg","vol-28::4":"11/110017/9707925-wwww.jpg","vol-28::5":"11/110017/9761197-wwww.jpg","vol-29::0":"11/110017/9668419-wwww.jpg","vol-29::1":"11161/111615891/9702376-cover.jpg","vol-29::2":"11/110017/9736796-wwww.jpg","vol-29::3":"11/110017/9761206-wwww.jpg","vol-29::4":"11/110017/9613341-wwww.jpg","vol-30::0":"11/110017/9727402-wwww.jpg","vol-30::1":"11/110017/9755746-wwww.jpg","vol-30::2":"11/110017/9791796-wwww.jpg","vol-30::3":"11/110017/9831547-wwww.jpg","vol-30::4":"11/110017/9873448-wwww.jpg","vol-30::5":"11/110017/9892326-wwww.jpg","vol-31::0":"11/110017/9720729-wwww.jpg","vol-31::1":"11/110017/9751565-wwww.jpg","vol-31::2":"11/110017/9782032-wwww.jpg","vol-31::3":"11/110017/9822024-wwww.jpg","vol-31::4":"11/110017/9859738-wwww.jpg","vol-31::5":"11161/111615891/9887564-cover.jpg","vol-32::0":"11/110017/9849738-wwww.jpg","vol-32::1":"11161/111615891/9881600-cover.jpg","vol-32::2":"11/110017/9907400-wwww.jpg","vol-32::3":"11/110017/9927474-wwww.jpg","vol-32::4":"11/110017/9955793-wwww.jpg","vol-32::5":"11161/111615891/9978793-cover.jpg","vol-33::0":"11/110017/9561123-wwww.jpg","vol-33::1":"11/110017/9750574-wwww.jpg","vol-34::0":"11/110017/9613338-wwww.jpg","vol-34::1":"11/110017/9641484-wwww.jpg","vol-34::2":"11/110017/9668410-wwww.jpg","vol-34::3":"11/110017/9701828-wwww.jpg","vol-34::4":"11/110017/9736789-wwww.jpg","vol-34::5":"11/110017/9761195-wwww.jpg","vol-35::0":"11/110017/9797815-www.jpg","vol-35::1":"11/110017/9822022-wwww.jpg","vol-35::2":"11161/111615891/9842976-cover.jpg","vol-35::3":"11/110017/9859732-wwww.jpg","vol-35::4":"11/110017/9873433-wwww.jpg","vol-35::5":"11161/111615891/9887508-cover.jpg","vol-36::0":"11/110017/9701825-wwww.jpg","vol-36::1":"11/110017/9736787-wwww.jpg","vol-36::2":"11/110017/9761186-wwww.jpg","vol-36::3":"11/110017/9806658-wwww.jpg","vol-36::4":"11161/111615891/9842966-cover.jpg","vol-36::5":"11/110017/9873429-wwww.jpg","vol-37::0":"11/110017/9791798-wwww.jpg","vol-37::1":"11/110017/9831554-wwww.jpg","vol-37::2":"11/110017/9873451-wwww.jpg","vol-37::3":"11/110017/9892328-wwww.jpg","vol-37::4":"11/110017/9917721-wwww.jpg","vol-37::5":"11161/111615891/9939030-cover.jpg","vol-38::0":"11/110017/9713765-wwww.jpg","vol-38::1":"11/110017/9743673-wwww.jpg","vol-38::2":"11/110017/9775193-wwww.jpg","vol-38::3":"11/110017/9813408-wwww.jpg","vol-38::4":"11/110017/9849741-wwww.jpg","vol-38::5":"11161/111615891/9881646-cover.jpg","vol-39::0":"11/110017/9693788-wwww.jpg","vol-39::1":"11/110017/9727403-wwww.jpg","vol-39::2":"11/110017/9755748-wwww.jpg","vol-39::3":"11/110017/9791797-wwww.jpg","vol-39::4":"11/110017/9831553-wwww.jpg","vol-39::5":"11161/111615891/9869565-cover.jpg","vol-40::0":"11/110017/9648362-wwww.jpg","vol-40::1":"11/110017/9678038-wwww.jpg","vol-40::2":"11/110017/9713770-wwww.jpg","vol-40::3":"11/110017/9742835-wwww.jpg","vol-40::4":"11/110017/9775196-wwww.jpg","vol-40::5":"11/110017/9813420-wwww.jpg","vol-41::0":"11/110017/9686330-wwww.jpg","vol-41::1":"11/110017/9720725-wwww.jpg","vol-41::2":"11/110017/9750576-wwww.jpg","vol-41::3":"11/110017/9782028-wwww.jpg","vol-41::4":"11/110017/9822018-wwww.jpg","vol-41::5":"11/110017/9859731-wwww.jpg","vol-42::0":"11/110017/9813382-wwww.jpg","vol-42::1":"11/110017/9849739-wwww.jpg","vol-42::2":"11161/111615891/9881608-cover.jpg","vol-42::3":"11/110017/9907402-wwww.jpg","vol-42::4":"11/110017/9927477-wwww.jpg","vol-42::5":"11/110017/9955794-wwww.jpg","vol-43::0":"11/110017/9686308-wwww.jpg","vol-43::1":"11/110017/9720719-wwww.jpg","vol-43::2":"11/110017/9750569-wwww.jpg","vol-43::3":"11/110017/9791782-wwww.jpg","vol-43::4":"11/110017/9831339-wwww.jpg","vol-43::5":"11/110017/9859714-wwww.jpg","vol-43::6":"11161/111615891/9887431-cover.jpg","vol-44::0":"11/110017/9701815-wwww.jpg","vol-44::1":"11/110017/9736785-wwww.jpg","vol-44::2":"11/110017/9761182-wwww.jpg","vol-44::3":"11/110017/9797806-wwww.jpg","vol-44::4":"11161/111615891/9842937-cover.jpg","vol-44::5":"11/110017/9873425-wwww.jpg","vol-44::6":"11/110017/9897366-wwww.jpg","vol-45::0":"11/110017/9713760-wwww.jpg","vol-45::1":"11/110017/9743670-wwww.jpg","vol-45::2":"11/110017/9782019-wwww.jpg","vol-45::3":"11/110017/9813371-wwww.jpg","vol-45::4":"11/110017/9849666-wwww.jpg","vol-45::5":"11161/111615891/9881583-cover.jpg","vol-45::6":"11/110017/9907394-wwww.jpg","vol-46::0":"11161/111615891/9881573-cover.jpg","vol-47::0":"11/110017/9797816-www.jpg","vol-47::1":"11/110017/9806662-wwww.jpg","vol-47::2":"11161/111615891/9843015-cover.jpg","vol-47::3":"11/110017/9873445-wwww.jpg","vol-47::4":"11161/111615891/9881647-cover.jpg","vol-48::0":"11161/111615891/9887483-cover.jpg","vol-48::1":"11161/111615891/9922943-cover.jpg","vol-48::2":"11161/111615891/9961217-cover.jpg","vol-48::3":"11161/111615891/9985145-cover.jpg","vol-48::4":"11161/111615891/10004814-cover.jpg","vol-49::0":"11/110017/9897382-wwww.jpg","vol-49::1":"11161/111615891/9923001-cover.jpg","vol-49::2":"11/110017/9944535-wwww.jpg","vol-49::3":"11/110017/9972381-wwww.jpg","vol-49::4":"11161/111615891/9998122-cover.jpg","vol-50::0":"11/110017/9797819-www.jpg","vol-50::1":"11161/111615891/9843136-cover.jpg","vol-50::2":"11/110017/9873450-wwww.jpg","vol-50::3":"11/110017/9897384-wwww.jpg","vol-50::4":"11161/111615891/9923037-cover.jpg","vol-50::5":"11/110017/9944538-wwww.jpg","vol-50::6":"11/110017/9972380-wwww.jpg","vol-50::7":"11161/111615891/9998202-cover.jpg","vol-51::0":"11/110017/9944538-wwww.jpg","vol-51::1":"11161/111615891/9939022-cover.jpg","vol-51::2":"11/110017/9944526-wwww.jpg","vol-51::3":"11/110017/9932941-wwww.jpg","vol-51::4":"11/110017/9944523-wwww.jpg","vol-51::5":"11/110017/9932949-wwww.jpg","vol-52::0":"11/110017/9907404-wwww.jpg","vol-52::1":"11/110017/9927478-wwww.jpg","vol-52::2":"11/110017/9955795-wwww.jpg","vol-52::3":"11161/111615891/9978808-cover.jpg","vol-52::4":"11161/111615891/9967004-cover.jpg","vol-52::5":"11161/111615891/9972396-cover.jpg","vol-52::6":"11161/111615891/9978802-cover.jpg","vol-53::0":"11161/111615891/9922918-cover.jpg","vol-53::1":"11/110017/9932939-wwww.jpg","vol-53::2":"11161/111615891/9972346-cover.jpg","vol-53::3":"11161/111615891/9991547-cover.jpg","vol-53::4":"11/110017/10009078-wwww.jpg","vol-53::5":"11161/111615891/10041672-cover.jpg","vol-53::6":"11/110017/10067030-wwww.jpg","vol-54::0":"11161/111615891/10075187-cover.jpg","vol-54::1":"11/110017/10099331-wwww.jpg","vol-54::2":"11/110017/10125826-wwww.jpg","vol-54::3":"11161/111615891/10161955-cover.jpg","vol-55::0":"11161/111615891/10211231-cover.jpg","vol-55::1":"11161/111615891/10211228-cover.jpg","vol-55::2":"11161/111615891/10112501-cover.jpg","vol-55::3":"11/110017/10047890-wwww.jpg","vol-55::4":"11161/111615891/10016721-cover.jpg","vol-56::0":"11161/111615891/10023080-cover.jpg","vol-56::1":"11/110017/10047902-wwww.jpg","vol-56::2":"11161/111615891/10081170-cover.jpg","vol-56::3":"11161/111615891/10105542-cover.jpg","vol-56::4":"11161/111615891/10133413-cover.jpg","vol-57::0":"11161/111615891/10016661-cover.jpg","vol-57::1":"11161/111615891/10016706-cover.jpg","vol-57::2":"11161/111615891/10035579-cover.jpg","vol-57::3":"11/110017/10067034-wwww.jpg","vol-57::4":"11161/111615891/10176640-cover.jpg","vol-57::5":"11161/111615891/10176579-cover.jpg","vol-57::6":"11161/111615891/10176559-cover.jpg"},"marvel1990":{"m90-01::0":"11/117763/2877375-webofspider_man060.jpg","m90-01::1":"8/84205/4203568-1678208-amazing_spider_man__1963_1998_1st_series__328.jpg","m90-01::2":"11/117763/2877370-spectacularspider_man160.jpg","m90-01::3":"11/117763/2877379-webofspider_man061.jpg","m90-01::4":"11/117763/2877394-amazingspider_man329.jpg","m90-02::0":"0/4/29361-2045-32627-1-fantastic-four.jpg","m90-02::1":"0/4/29449-2045-32725-1-fantastic-four.jpg","m90-02::2":"0/4/29546-2045-32837-1-fantastic-four.jpg","m90-02::3":"0/4/29655-2045-32963-1-fantastic-four.jpg","m90-02::4":"0/4/29757-2045-33077-1-fantastic-four.jpg","m90-03::0":"8/84205/3687341-%24_57.jpg","m90-03::1":"8/84205/3687350-%24_57.jpg","m90-03::2":"0/4/29358-2128-32624-1-avengers-the.jpg","m90-03::3":"8/84205/3687362-%24_57.jpg","m90-03::4":"8/84205/3687365-%24_57.jpg","m90-04::0":"11/117763/2902548-spectacularspider_man161.jpg","m90-05::0":"11/117763/2902678-spectacularspider_man162.jpg","m90-05::1":"11/117763/2902679-spectacularspider_man163.jpg","m90-06::0":"11/117763/2898338-amazingspider_man330.jpg","m90-06::1":"11/117763/2898341-amazingspider_man331.jpg","m90-07::0":"5/56044/1596252-5315331530_83478a37cf_b.jpg","m90-07::1":"5/56044/1868174-uncanny_x_men__1963__258d.jpeg","m90-08::0":"5/56044/1672027-uncanny_x_men__1963__259.jpeg","m90-08::1":"5/56044/1656846-uncanny_x_men__1963__260.jpeg","m90-09::0":"5/56044/1636644-x_factor__1986_1st_series__50.jpeg","m90-10::0":"5/56044/1798891-new_mutants__1983_1st_series__086.jpeg","m90-10::1":"8/84205/4197182-nm87nm92m101.jpg","m90-10::2":"5/56044/1798894-new_mutants__1983_1st_series__088.jpeg","m90-10::3":"5/56044/1798895-new_mutants__1983_1st_series__089.jpeg","m90-11::0":"5/56044/2332778-wolverine__1988_1st_series__024.jpg","m90-12::0":"8/84205/4203669-1831932-amazing_spider_man__1963_1998_1st_series__332.jpg","m90-12::1":"11/117763/2898399-amazingspider_man333.jpg","m90-13::0":"0/4/50102-2870-65558-1-spectacular-spider-m.jpg","m90-13::1":"0/4/50103-2870-65559-1-spectacular-spider-m.jpg","m90-13::2":"0/4/50104-2870-65560-1-spectacular-spider-m.jpg","m90-13::3":"0/4/50105-2870-65561-1-spectacular-spider-m.jpg","m90-14::0":"0/4/29650-2128-32958-1-avengers-the.jpg","m90-14::1":"8/84205/3687395-%24_57.jpg","m90-14::2":"0/4/29803-2128-33132-1-avengers-the.jpg","m90-14::3":"8/84205/3687399-%24_57.jpg","m90-14::4":"0/4/29855-2128-33188-1-avengers-the.jpg","m90-14::5":"0/4/29961-2128-33308-1-avengers-the.jpg","m90-15::0":"0/4/30006-2128-33364-1-avengers-the.jpg","m90-16::0":"0/4/29673-2294-32981-1-thor.jpg","m90-16::1":"0/4/29778-2294-33098-1-thor.jpg","m90-16::2":"0/4/29807-2294-33136-1-thor.jpg","m90-16::3":"0/4/29879-2294-33212-1-thor.jpg","m90-16::4":"0/4/29910-2294-33255-1-thor.jpg","m90-16::5":"0/4/29986-2294-33333-1-thor.jpg","m90-16::6":"0/4/30010-2294-33368-1-thor.jpg","m90-17::0":"11/117763/2402428-captain_america__372___page_1.jpg","m90-17::1":"11/117763/2402430-captain_america__373___page_1.jpg","m90-17::2":"11/117763/2402443-captain_america__374___page_1.jpg","m90-17::3":"11/117763/2402442-captain_america__375___page_1.jpg","m90-17::4":"11/117763/2402454-captain_america__376___page_1.jpg","m90-17::5":"11/117763/2402453-captain_america__377___page_1.jpg","m90-17::6":"11/117763/2402456-captain_america__378___page_1.jpg","m90-18::0":"0/4/29658-2407-32966-1-iron-man.jpg","m90-18::1":"0/4/29760-2407-33080-1-iron-man.jpg","m90-18::2":"0/4/29863-2407-33196-1-iron-man.jpg","m90-18::3":"0/4/29970-2407-33317-1-iron-man.jpg","m90-18::4":"0/4/30067-2407-33428-1-iron-man.jpg","m90-18::5":"0/4/30160-2407-33534-1-iron-man.jpg","m90-19::0":"11/117763/3237733-amazing%20spider-man%20%23334%20-%20page%201.jpg","m90-19::1":"11/117763/3237740-amazing%20spider-man%20%23335%20-%20page%201.jpg","m90-19::2":"11/117763/3237741-amazing%20spider-man%20%23336%20-%20page%201.jpg","m90-19::3":"11/117763/3237748-amazing%20spider-man%20%23337%20-%20page%201.jpg","m90-19::4":"11/117763/3237753-amazing%20spider-man%20%23338%20-%20page%201.jpg","m90-19::5":"11/117763/3237758-amazing%20spider-man%20%23339%20-%20page%201.jpg","m90-20::0":"5/56044/1596256-5315331970_3a9c62fae0_b.jpg","m90-21::0":"0/4/29965-2045-33312-1-fantastic-four.jpg","m90-21::1":"0/4/30062-2045-33423-1-fantastic-four.jpg","m90-21::2":"0/4/30156-2045-33530-1-fantastic-four.jpg","m90-21::3":"0/4/30363-2045-33774-1-fantastic-four.jpg","m90-22::0":"5/56044/2423629-spider_man__1990__01a.jpeg","m90-22::1":"5/56044/2423635-spider_man__1990__02d.jpeg","m90-22::2":"5/56044/2423636-spider_man__1990__03d.jpeg","m90-22::3":"5/56044/2423637-spider_man__1990__04d.jpeg","m90-22::4":"5/56044/2423638-spider_man__1990__05d.jpeg","m90-23::0":"0/4/50106-2870-65562-1-spectacular-spider-m.jpg","m90-23::1":"0/4/50107-2870-65563-1-spectacular-spider-m.jpg","m90-23::2":"0/4/50108-2870-65564-1-spectacular-spider-m.jpg","m90-24::0":"0/4/49525-4250-64294-1-wolverine.jpg","m90-24::1":"0/4/49526-4250-64295-1-wolverine.jpg","m90-24::2":"0/4/49527-4250-64296-1-wolverine.jpg","m90-24::3":"0/4/49528-4250-64297-1-wolverine.jpg","m90-25::0":"0/4/50109-2870-65565-1-spectacular-spider-m.jpg","m90-26::0":"5/56044/1694928-amazing_spider_man__1963_1998_1st_series__340.jpeg","m90-26::1":"5/56044/1683075-amazing_spider_man__1963_1998_1st_series__341.jpeg","m90-26::2":"5/56044/1868086-amazing_spider_man__1963_1998_1st_series__342d.jpeg","m90-26::3":"5/56044/1694930-amazing_spider_man__1963_1998_1st_series__343.jpeg","m90-27::0":"5/56044/1596918-uncanny_x_men__1963__269.jpeg","m90-28::0":"5/56044/1656850-uncanny_x_men__1963__270.jpeg","m90-28::1":"5/56044/1798903-new_mutants__1983_1st_series__095.jpeg","m90-28::2":"5/56044/1703505-x_factor__1986_1st_series__60.jpeg","m90-28::3":"5/56044/1598021-uncanny_x_men__1963__271.png","m90-28::4":"5/56044/1798906-new_mutants__1983_1st_series__096.jpeg","m90-28::5":"5/56044/1703506-x_factor__1986_1st_series__61.jpeg","m90-29::0":"0/4/30444-2045-33871-1-fantastic-four.jpg"},"marvel2025":{"m25-01::0":"11/110017/9627336-wwww.jpg","m25-01::1":"11161/111615891/9663841-cover.jpg","m25-01::2":"11/110017/9701878-wwww.jpg","m25-01::3":"11/110017/9722038-wwww.jpg","m25-01::4":"11161/111615891/9751571-cover.jpg","m25-01::5":"11161/111615891/9817509-cover.jpg","m25-01::6":"11/110017/9859761-wwww.jpg","m25-01::7":"11/110017/9892337-wwww.jpg","m25-01::8":"11/110017/9917733-wwww.jpg","m25-02::0":"11/110017/9535008-wwww.jpg","m25-02::1":"11/110017/9547081-wwww.jpg","m25-02::2":"11/110017/9561139-wwww.jpg","m25-02::3":"11161/111615891/9577448-cover.jpg","m25-02::4":"11/110017/9592172-wwww.jpg","m25-02::5":"11/110017/9606479-wwww.jpg","m25-02::6":"11/110017/9627307-wwww.jpg","m25-02::7":"11/110017/9634743-wwww.jpg","m25-02::8":"11/110017/9655370-wwww.jpg","m25-02::9":"11/110017/9670375-wwww.jpg","m25-03::0":"11161/111615891/9642090-cover.jpg","m25-03::1":"11/110017/9670387-wwww.jpg","m25-03::2":"11/110017/9708173-wwww.jpg","m25-03::3":"11/110017/9729848-wwww.jpg","m25-03::4":"11/110017/9764041-wwww.jpg","m25-04::0":"11/110017/9701860-wwww.jpg","m25-04::1":"11/110017/9736797-wwww.jpg","m25-04::2":"11/110017/9757087-wwww.jpg","m25-04::3":"11/110017/9774746-wwww.jpg","m25-05::0":"11/110017/9634749-wwww.jpg","m25-05::1":"11/110017/9670382-wwww.jpg","m25-05::2":"11/110017/9708171-wwww.jpg","m25-05::3":"11/110017/9729844-wwww.jpg","m25-05::4":"11/110017/9764039-wwww.jpg","m25-06::0":"11161/111615891/9635343-cover.jpg","m25-06::1":"11/110017/9670411-wwww.jpg","m25-06::2":"11/110017/9708189-wwww.jpg","m25-06::3":"11/110017/9722049-wwww.jpg","m25-06::4":"11/110017/9729871-wwww.jpg","m25-07::0":"11/110017/9648372-wwww.jpg","m25-07::1":"11/110017/9686347-wwww.jpg","m25-07::2":"11/110017/9722026-wwww.jpg","m25-07::3":"11/110017/9743677-wwww.jpg","m25-07::4":"11/110017/9785076-wwww.jpg","m25-08::0":"11/110017/9670384-wwww.jpg","m25-08::1":"11/110017/9708172-wwww.jpg","m25-08::2":"11/110017/9736801-wwww.jpg","m25-08::3":"11/110017/9757094-wwww.jpg","m25-08::4":"11/110017/9799297-wwww.jpg","m25-09::0":"11/110017/9655381-wwww.jpg","m25-09::1":"11/110017/9693799-wwww.jpg","m25-09::2":"11/110017/9729861-wwww.jpg","m25-09::3":"11/110017/9757105-wwww.jpg","m25-09::4":"11/110017/9799305-wwww.jpg","m25-10::0":"11/110017/9642113-wwww.jpg","m25-10::1":"11/110017/9670406-wwww.jpg","m25-10::2":"11/110017/9708185-wwww.jpg","m25-10::3":"11/110017/9722040-wwww.jpg","m25-10::4":"11/110017/9743698-wwww.jpg","m25-10::5":"11/110017/9785095-wwww.jpg","m25-10::6":"11161/111615891/9817530-cover.jpg","m25-10::7":"11/110017/9859764-wwww.jpg","m25-10::8":"11161/111615891/9881671-cover.jpg","m25-10::9":"11161/111615891/9913065-cover.jpg","m25-11::0":"11161/111615891/9751582-cover.jpg","m25-11::1":"11/110017/9799315-wwww.jpg","m25-11::2":"11161/111615891/9843083-cover.jpg","m25-11::3":"11161/111615891/9869542-cover.jpg","m25-11::4":"11/110017/9902681-wwww.jpg","m25-12::0":"11/110017/9693808-wwww.jpg","m25-12::1":"11/110017/9729870-wwww.jpg","m25-12::2":"11/110017/9764054-wwww.jpg","m25-12::3":"11/110017/9785098-wwww.jpg","m25-12::4":"11161/111615891/9817588-cover.jpg","m25-12::5":"11/110017/9859770-wwww.jpg","m25-13::0":"11/110017/9686339-wwww.jpg","m25-13::1":"11/110017/9701853-wwww.jpg","m25-13::2":"11161/111615891/9716087-cover.jpg","m25-13::3":"11/110017/9729840-wwww.jpg","m25-13::4":"11/110017/9743675-wwww.jpg","m25-14::0":"11/110017/9774764-wwww.jpg","m25-14::1":"11/110017/9825227-wwww.jpg","m25-14::2":"11161/111615891/9843162-cover.jpg","m25-14::3":"11/110017/9875500-wwww.jpg","m25-15::0":"11/110017/9648379-wwww.jpg","m25-15::1":"11/110017/9648415-wwww.jpg","m25-15::2":"11/110017/9648392-wwww.jpg","m25-15::3":"11/110017/9655398-wwww.jpg","m25-15::4":"11/110017/9655396-wwww.jpg","m25-15::5":"11161/111615891/9663905-cover.jpg","m25-15::6":"11161/111615891/9663769-cover.jpg","m25-15::7":"11/110017/9670422-wwww.jpg","m25-16::0":"11/110017/9736804-wwww.jpg","m25-16::1":"11161/111615891/9751521-cover.jpg","m25-16::2":"11/110017/9764045-wwww.jpg","m25-16::3":"11/110017/9791758-wwww.jpg","m25-16::4":"11/110017/9825211-wwww.jpg","m25-17::0":"11/110017/9774766-wwww.jpg","m25-18::0":"11/110017/9799328-wwww.jpg","m25-18::1":"11161/111615891/9881723-cover.jpg","m25-18::2":"11161/111615891/9887440-cover.jpg","m25-18::3":"11/110017/9907479-wwww.jpg","m25-18::4":"11/110017/9927487-wwww.jpg","m25-18::5":"11161/111615891/9950405-cover.jpg","m25-19::0":"11161/111615891/9887588-cover.jpg","m25-20::0":"11/110017/9955815-wwww.jpg","m25-20::1":"11161/111615891/9967126-cover.jpg","m25-20::2":"11161/111615891/9991719-cover.jpg","m25-21::0":"11/110017/9961088-wwww.jpg","m25-22::0":"11/110017/9955811-wwww.jpg","m25-23::0":"11161/111615891/9985144-cover.jpg","m25-23::1":"11161/111615891/10016656-cover.jpg","m25-23::2":"11161/111615891/10048062-cover.jpg","m25-23::3":"11161/111615891/10060498-cover.jpg","m25-23::4":"11161/111615891/10087496-cover.jpg"}}};
+    const COVERS = {"base":"https://comicvine.gamespot.com/a/uploads/scale_avatar/","note":"thumb = base + value (104x160). For a bigger image swap scale_avatar for scale_medium.","tracks":{"dc":{"vol-01::0":"11/110017/9496465-wwww.jpg","vol-01::1":"11/110017/9496498-wwww.jpg","vol-01::2":"11/110017/9496466-wwww.jpg","vol-01::3":"11/110017/9509336-wwww.jpg","vol-01::4":"11/110017/9516463-wwww.jpg","vol-02::0":"11/110017/9546480-wwww.jpg","vol-02::1":"11/110017/9576351-wwww.jpg","vol-02::2":"11/110017/9604536-wwww.jpg","vol-02::3":"11/110017/9641489-wwww.jpg","vol-02::4":"11/110017/9668413-wwww.jpg","vol-03::0":"11/110017/9503379-wwww.jpg","vol-03::1":"11/110017/9534177-wwww.jpg","vol-03::2":"11/110017/9569010-wwww.jpg","vol-03::3":"11/110017/9590753-wwww.jpg","vol-03::4":"11/110017/9627063-wwww.jpg","vol-03::5":"11161/111615891/9663675-cover.jpg","vol-04::0":"11/110017/9516337-wwww.jpg","vol-04::1":"11/110017/9546452-wwww.jpg","vol-04::2":"11/110017/9576337-wwww.jpg","vol-04::3":"11/110017/9604481-wwww.jpg","vol-04::4":"11/110017/9641474-wwww.jpg","vol-04::5":"11/110017/9668385-wwww.jpg","vol-05::0":"11/110017/9528006-wwww.jpg","vol-05::1":"11/110017/9552733-wwww.jpg","vol-05::2":"11/110017/9584940-wwww.jpg","vol-05::3":"11/110017/9619516-wwww.jpg","vol-05::4":"11/110017/9655349-wwww.jpg","vol-05::5":"11/110017/9678026-wwww.jpg","vol-06::0":"11/110017/9516424-wwww.jpg","vol-06::1":"11/110017/9546470-wwww.jpg","vol-06::2":"11/110017/9576348-wwww.jpg","vol-06::3":"11/110017/9604527-wwww.jpg","vol-06::4":"11/110017/9641477-wwww.jpg","vol-06::5":"11161/111615891/9663749-cover.jpg","vol-06::6":"11/110017/9693780-wwww.jpg","vol-07::0":"11/110017/9503381-wwww.jpg","vol-07::1":"11/110017/9534183-wwww.jpg","vol-07::2":"11/110017/9561120-wwww.jpg","vol-07::3":"11/110017/9590759-wwww.jpg","vol-07::4":"11/110017/9627066-wwww.jpg","vol-07::5":"11/110017/9655356-wwww.jpg","vol-08::0":"11/110017/9516452-wwww.jpg","vol-08::1":"11/110017/9546483-wwww.jpg","vol-08::2":"11/110017/9569036-wwww.jpg","vol-08::3":"11/110017/9599495-wwww.jpg","vol-08::4":"11/110017/9634717-wwww.jpg","vol-08::5":"11161/111615891/9663836-cover.jpg","vol-09::0":"11/110017/9509310-wwww.jpg","vol-09::1":"11/110017/9539896-wwww.jpg","vol-09::2":"11/110017/9569020-wwww.jpg","vol-09::3":"11/110017/9604523-wwww.jpg","vol-09::4":"11/110017/9634708-wwww.jpg","vol-09::5":"11161/111615891/9663703-cover.jpg","vol-10::0":"11/110017/9528009-wwww.jpg","vol-10::1":"11/110017/9552737-wwww.jpg","vol-10::2":"11/110017/9584941-wwww.jpg","vol-10::3":"11/110017/9619517-wwww.jpg","vol-10::4":"11/110017/9648342-wwww.jpg","vol-10::5":"11/110017/9678027-wwww.jpg","vol-11::0":"11/110017/9516463-wwww.jpg","vol-11::1":"11/110017/9546489-wwww.jpg","vol-11::2":"11/110017/9576355-wwww.jpg","vol-11::3":"11/110017/9604541-wwww.jpg","vol-11::4":"11/110017/9641494-wwww.jpg","vol-11::5":"11/110017/9561135-wwww.jpg","vol-12::0":"11/110017/9503380-wwww.jpg","vol-12::1":"11/110017/9509303-wwww.jpg","vol-12::2":"11/110017/9149581-wwww.jpg","vol-13::0":"11/110017/9509336-wwww.jpg","vol-13::1":"11/110017/9539908-wwww.jpg","vol-13::2":"11/110017/9569042-wwww.jpg","vol-13::3":"11/110017/9604545-wwww.jpg","vol-13::4":"11/110017/9634722-wwww.jpg","vol-13::5":"11/110017/9668420-wwww.jpg","vol-14::0":"11/110017/9516427-wwww.jpg","vol-14::1":"11/110017/9546474-wwww.jpg","vol-14::2":"11161/111615891/9577474-cover.jpg","vol-14::3":"11/110017/9604530-wwww.jpg","vol-14::4":"11/110017/9641478-wwww.jpg","vol-14::5":"11/110017/9668406-wwww.jpg","vol-15::0":"11/110017/9509326-wwww.jpg","vol-15::1":"11/110017/9534194-wwww.jpg","vol-15::2":"11/110017/9561131-wwww.jpg","vol-15::3":"11/110017/9503386-wwww.jpg","vol-15::4":"11/110017/9599486-wwww.jpg","vol-16::0":"11/110017/9627070-wwww.jpg","vol-16::1":"11/110017/9655365-wwww.jpg","vol-16::2":"11/110017/9686333-wwww.jpg","vol-16::3":"11/110017/9720726-wwww.jpg","vol-16::4":"11/110017/9750583-wwww.jpg","vol-17::0":"11/110017/9569034-wwww.jpg","vol-17::1":"11/110017/9599493-wwww.jpg","vol-17::2":"11/110017/9634716-wwww.jpg","vol-17::3":"11161/111615891/9663835-cover.jpg","vol-17::4":"11/110017/9693781-wwww.jpg","vol-17::5":"11/110017/9727399-wwww.jpg","vol-18::0":"11/110017/9528021-wwww.jpg","vol-18::1":"11/110017/9552748-wwww.jpg","vol-18::2":"11/110017/9584951-wwww.jpg","vol-18::3":"11/110017/9619525-wwww.jpg","vol-18::4":"11/110017/9648351-wwww.jpg","vol-18::5":"11/110017/9678032-wwww.jpg","vol-19::0":"11/110017/9509332-wwww.jpg","vol-19::1":"11/110017/9539905-wwww.jpg","vol-19::2":"11/110017/9569173-wwww.jpg","vol-19::3":"11/110017/9599497-wwww.jpg","vol-19::4":"11/110017/9634721-wwww.jpg","vol-19::5":"11161/111615891/9663894-cover.jpg","vol-20::0":"11/110017/9584954-wwww.jpg","vol-20::1":"11/110017/9619526-wwww.jpg","vol-20::2":"11/110017/9648352-wwww.jpg","vol-20::3":"11/110017/9678034-wwww.jpg","vol-20::4":"11/110017/9713766-wwww.jpg","vol-20::5":"11/110017/9742830-wwww.jpg","vol-21::0":"11/110017/9534192-wwww.jpg","vol-21::1":"11/110017/9561127-wwww.jpg","vol-21::2":"11/110017/9599478-wwww.jpg","vol-21::3":"11/110017/9627068-wwww.jpg","vol-21::4":"11/110017/9655360-wwww.jpg","vol-22::0":"11/110017/9576353-wwww.jpg","vol-22::1":"11/110017/9606440-wwww.jpg","vol-22::2":"11/110017/9641492-wwww.jpg","vol-22::3":"11/110017/9668414-wwww.jpg","vol-22::4":"11/110017/9701833-wwww.jpg","vol-22::5":"11/110017/9736792-wwww.jpg","vol-23::0":"11/110017/9539903-wwww.jpg","vol-23::1":"11/110017/9569040-wwww.jpg","vol-23::2":"11/110017/9599496-wwww.jpg","vol-23::3":"11/110017/9634719-wwww.jpg","vol-23::4":"11161/111615891/9663852-cover.jpg","vol-23::5":"11/110017/9707932-wwww.jpg","vol-24::0":"11/110017/9569025-wwww.jpg","vol-24::1":"11/110017/9599480-wwww.jpg","vol-24::2":"11/110017/9634709-wwww.jpg","vol-24::3":"11161/111615891/9663704-cover.jpg","vol-24::4":"11/110017/9693777-wwww.jpg","vol-25::0":"11161/111615891/9663676-cover.jpg","vol-25::1":"11/110017/9693772-wwww.jpg","vol-25::2":"11/110017/9727389-wwww.jpg","vol-25::3":"11/110017/9755713-wwww.jpg","vol-25::4":"11/110017/9791783-wwww.jpg","vol-25::5":"11/110017/9831342-wwww.jpg","vol-26::0":"11/110017/9668384-wwww.jpg","vol-26::1":"11/110017/9701813-wwww.jpg","vol-26::2":"11/110017/9736784-wwww.jpg","vol-26::3":"11/110017/9761181-wwww.jpg","vol-26::4":"11/110017/9797803-wwww.jpg","vol-26::5":"11161/111615891/9842936-cover.jpg","vol-27::0":"11/110017/9678018-wwww.jpg","vol-27::1":"11/110017/9713759-wwww.jpg","vol-27::2":"11/110017/9742824-wwww.jpg","vol-27::3":"11/110017/9775177-wwww.jpg","vol-27::4":"11/110017/9813367-wwww.jpg","vol-27::5":"11/110017/9849665-wwww.jpg","vol-28::0":"11/110017/9693774-wwww.jpg","vol-28::1":"11/110017/9701832-wwww.jpg","vol-28::2":"11/110017/9727391-wwww.jpg","vol-28::3":"11/110017/9736791-wwww.jpg","vol-28::4":"11/110017/9707925-wwww.jpg","vol-28::5":"11/110017/9761197-wwww.jpg","vol-29::0":"11/110017/9668419-wwww.jpg","vol-29::1":"11161/111615891/9702376-cover.jpg","vol-29::2":"11/110017/9736796-wwww.jpg","vol-29::3":"11/110017/9761206-wwww.jpg","vol-29::4":"11/110017/9613341-wwww.jpg","vol-30::0":"11/110017/9727402-wwww.jpg","vol-30::1":"11/110017/9755746-wwww.jpg","vol-30::2":"11/110017/9791796-wwww.jpg","vol-30::3":"11/110017/9831547-wwww.jpg","vol-30::4":"11/110017/9873448-wwww.jpg","vol-30::5":"11/110017/9892326-wwww.jpg","vol-31::0":"11/110017/9720729-wwww.jpg","vol-31::1":"11/110017/9751565-wwww.jpg","vol-31::2":"11/110017/9782032-wwww.jpg","vol-31::3":"11/110017/9822024-wwww.jpg","vol-31::4":"11/110017/9859738-wwww.jpg","vol-31::5":"11161/111615891/9887564-cover.jpg","vol-32::0":"11/110017/9849738-wwww.jpg","vol-32::1":"11161/111615891/9881600-cover.jpg","vol-32::2":"11/110017/9907400-wwww.jpg","vol-32::3":"11/110017/9927474-wwww.jpg","vol-32::4":"11/110017/9955793-wwww.jpg","vol-32::5":"11161/111615891/9978793-cover.jpg","vol-33::0":"11/110017/9561123-wwww.jpg","vol-33::1":"11/110017/9750574-wwww.jpg","vol-34::0":"11/110017/9613338-wwww.jpg","vol-34::1":"11/110017/9641484-wwww.jpg","vol-34::2":"11/110017/9668410-wwww.jpg","vol-34::3":"11/110017/9701828-wwww.jpg","vol-34::4":"11/110017/9736789-wwww.jpg","vol-34::5":"11/110017/9761195-wwww.jpg","vol-35::0":"11/110017/9797815-www.jpg","vol-35::1":"11/110017/9822022-wwww.jpg","vol-35::2":"11161/111615891/9842976-cover.jpg","vol-35::3":"11/110017/9859732-wwww.jpg","vol-35::4":"11/110017/9873433-wwww.jpg","vol-35::5":"11161/111615891/9887508-cover.jpg","vol-36::0":"11/110017/9701825-wwww.jpg","vol-36::1":"11/110017/9736787-wwww.jpg","vol-36::2":"11/110017/9761186-wwww.jpg","vol-36::3":"11/110017/9806658-wwww.jpg","vol-36::4":"11161/111615891/9842966-cover.jpg","vol-36::5":"11/110017/9873429-wwww.jpg","vol-37::0":"11/110017/9791798-wwww.jpg","vol-37::1":"11/110017/9831554-wwww.jpg","vol-37::2":"11/110017/9873451-wwww.jpg","vol-37::3":"11/110017/9892328-wwww.jpg","vol-37::4":"11/110017/9917721-wwww.jpg","vol-37::5":"11161/111615891/9939030-cover.jpg","vol-38::0":"11/110017/9713765-wwww.jpg","vol-38::1":"11/110017/9743673-wwww.jpg","vol-38::2":"11/110017/9775193-wwww.jpg","vol-38::3":"11/110017/9813408-wwww.jpg","vol-38::4":"11/110017/9849741-wwww.jpg","vol-38::5":"11161/111615891/9881646-cover.jpg","vol-39::0":"11/110017/9693788-wwww.jpg","vol-39::1":"11/110017/9727403-wwww.jpg","vol-39::2":"11/110017/9755748-wwww.jpg","vol-39::3":"11/110017/9791797-wwww.jpg","vol-39::4":"11/110017/9831553-wwww.jpg","vol-39::5":"11161/111615891/9869565-cover.jpg","vol-40::0":"11/110017/9648362-wwww.jpg","vol-40::1":"11/110017/9678038-wwww.jpg","vol-40::2":"11/110017/9713770-wwww.jpg","vol-40::3":"11/110017/9742835-wwww.jpg","vol-40::4":"11/110017/9775196-wwww.jpg","vol-40::5":"11/110017/9813420-wwww.jpg","vol-41::0":"11/110017/9686330-wwww.jpg","vol-41::1":"11/110017/9720725-wwww.jpg","vol-41::2":"11/110017/9750576-wwww.jpg","vol-41::3":"11/110017/9782028-wwww.jpg","vol-41::4":"11/110017/9822018-wwww.jpg","vol-41::5":"11/110017/9859731-wwww.jpg","vol-42::0":"11/110017/9813382-wwww.jpg","vol-42::1":"11/110017/9849739-wwww.jpg","vol-42::2":"11161/111615891/9881608-cover.jpg","vol-42::3":"11/110017/9907402-wwww.jpg","vol-42::4":"11/110017/9927477-wwww.jpg","vol-42::5":"11/110017/9955794-wwww.jpg","vol-43::0":"11/110017/9686308-wwww.jpg","vol-43::1":"11/110017/9720719-wwww.jpg","vol-43::2":"11/110017/9750569-wwww.jpg","vol-43::3":"11/110017/9791782-wwww.jpg","vol-43::4":"11/110017/9831339-wwww.jpg","vol-43::5":"11/110017/9859714-wwww.jpg","vol-43::6":"11161/111615891/9887431-cover.jpg","vol-44::0":"11/110017/9701815-wwww.jpg","vol-44::1":"11/110017/9736785-wwww.jpg","vol-44::2":"11/110017/9761182-wwww.jpg","vol-44::3":"11/110017/9797806-wwww.jpg","vol-44::4":"11161/111615891/9842937-cover.jpg","vol-44::5":"11/110017/9873425-wwww.jpg","vol-44::6":"11/110017/9897366-wwww.jpg","vol-45::0":"11/110017/9713760-wwww.jpg","vol-45::1":"11/110017/9743670-wwww.jpg","vol-45::2":"11/110017/9782019-wwww.jpg","vol-45::3":"11/110017/9813371-wwww.jpg","vol-45::4":"11/110017/9849666-wwww.jpg","vol-45::5":"11161/111615891/9881583-cover.jpg","vol-45::6":"11/110017/9907394-wwww.jpg","vol-46::0":"11161/111615891/9881573-cover.jpg","vol-47::0":"11/110017/9797816-www.jpg","vol-47::1":"11/110017/9806662-wwww.jpg","vol-47::2":"11161/111615891/9843015-cover.jpg","vol-47::3":"11/110017/9873445-wwww.jpg","vol-47::4":"11161/111615891/9881647-cover.jpg","vol-48::0":"11161/111615891/9887483-cover.jpg","vol-48::1":"11161/111615891/9922943-cover.jpg","vol-48::2":"11161/111615891/9961217-cover.jpg","vol-48::3":"11161/111615891/9985145-cover.jpg","vol-48::4":"11161/111615891/10004814-cover.jpg","vol-49::0":"11/110017/9897382-wwww.jpg","vol-49::1":"11161/111615891/9923001-cover.jpg","vol-49::2":"11/110017/9944535-wwww.jpg","vol-49::3":"11/110017/9972381-wwww.jpg","vol-49::4":"11161/111615891/9998122-cover.jpg","vol-50::0":"11/110017/9797819-www.jpg","vol-50::1":"11161/111615891/9843136-cover.jpg","vol-50::2":"11/110017/9873450-wwww.jpg","vol-50::3":"11/110017/9897384-wwww.jpg","vol-50::4":"11161/111615891/9923037-cover.jpg","vol-50::5":"11/110017/9944538-wwww.jpg","vol-50::6":"11/110017/9972380-wwww.jpg","vol-50::7":"11161/111615891/9998202-cover.jpg","vol-51::0":"11/110017/9944538-wwww.jpg","vol-51::1":"11161/111615891/9939022-cover.jpg","vol-51::2":"11/110017/9944526-wwww.jpg","vol-51::3":"11/110017/9932941-wwww.jpg","vol-51::4":"11/110017/9944523-wwww.jpg","vol-51::5":"11/110017/9932949-wwww.jpg","vol-52::0":"11/110017/9907404-wwww.jpg","vol-52::1":"11/110017/9927478-wwww.jpg","vol-52::2":"11/110017/9955795-wwww.jpg","vol-52::3":"11161/111615891/9978808-cover.jpg","vol-52::4":"11161/111615891/9967004-cover.jpg","vol-52::5":"11161/111615891/9972396-cover.jpg","vol-52::6":"11161/111615891/9978802-cover.jpg","vol-53::0":"11161/111615891/9922918-cover.jpg","vol-53::1":"11/110017/9932939-wwww.jpg","vol-53::2":"11161/111615891/9972346-cover.jpg","vol-53::3":"11161/111615891/9991547-cover.jpg","vol-53::4":"11/110017/10009078-wwww.jpg","vol-53::5":"11161/111615891/10041672-cover.jpg","vol-53::6":"11/110017/10067030-wwww.jpg","vol-54::0":"11161/111615891/10075187-cover.jpg","vol-54::1":"11/110017/10099331-wwww.jpg","vol-54::2":"11/110017/10125826-wwww.jpg","vol-54::3":"11161/111615891/10161955-cover.jpg","vol-55::0":"11161/111615891/10211231-cover.jpg","vol-55::1":"11161/111615891/10211228-cover.jpg","vol-55::2":"11161/111615891/10112501-cover.jpg","vol-55::3":"11/110017/10047890-wwww.jpg","vol-55::4":"11161/111615891/10016721-cover.jpg","vol-56::0":"11161/111615891/10023080-cover.jpg","vol-56::1":"11/110017/10047902-wwww.jpg","vol-56::2":"11161/111615891/10081170-cover.jpg","vol-56::3":"11161/111615891/10105542-cover.jpg","vol-56::4":"11161/111615891/10133413-cover.jpg","vol-57::0":"11161/111615891/10016661-cover.jpg","vol-57::1":"11161/111615891/10016706-cover.jpg","vol-57::2":"11161/111615891/10035579-cover.jpg","vol-57::3":"11/110017/10067034-wwww.jpg","vol-57::4":"11161/111615891/10176640-cover.jpg","vol-57::5":"11161/111615891/10176579-cover.jpg","vol-57::6":"11161/111615891/10176559-cover.jpg"},"marvel1990":{"m90-01::0":"11/117763/2877375-webofspider_man060.jpg","m90-01::1":"8/84205/4203568-1678208-amazing_spider_man__1963_1998_1st_series__328.jpg","m90-01::2":"11/117763/2877370-spectacularspider_man160.jpg","m90-01::3":"11/117763/2877379-webofspider_man061.jpg","m90-01::4":"11/117763/2877394-amazingspider_man329.jpg","m90-02::0":"0/4/29361-2045-32627-1-fantastic-four.jpg","m90-02::1":"0/4/29449-2045-32725-1-fantastic-four.jpg","m90-02::2":"0/4/29546-2045-32837-1-fantastic-four.jpg","m90-02::3":"0/4/29655-2045-32963-1-fantastic-four.jpg","m90-02::4":"0/4/29757-2045-33077-1-fantastic-four.jpg","m90-03::0":"8/84205/3687341-%24_57.jpg","m90-03::1":"8/84205/3687350-%24_57.jpg","m90-03::2":"0/4/29358-2128-32624-1-avengers-the.jpg","m90-03::3":"8/84205/3687362-%24_57.jpg","m90-03::4":"8/84205/3687365-%24_57.jpg","m90-04::0":"11/117763/2902548-spectacularspider_man161.jpg","m90-05::0":"11/117763/2902678-spectacularspider_man162.jpg","m90-05::1":"11/117763/2902679-spectacularspider_man163.jpg","m90-06::0":"11/117763/2898338-amazingspider_man330.jpg","m90-06::1":"11/117763/2898341-amazingspider_man331.jpg","m90-07::0":"5/56044/1596252-5315331530_83478a37cf_b.jpg","m90-07::1":"5/56044/1868174-uncanny_x_men__1963__258d.jpeg","m90-08::0":"5/56044/1672027-uncanny_x_men__1963__259.jpeg","m90-08::1":"5/56044/1656846-uncanny_x_men__1963__260.jpeg","m90-09::0":"5/56044/1636644-x_factor__1986_1st_series__50.jpeg","m90-10::0":"5/56044/1798891-new_mutants__1983_1st_series__086.jpeg","m90-10::1":"8/84205/4197182-nm87nm92m101.jpg","m90-10::2":"5/56044/1798894-new_mutants__1983_1st_series__088.jpeg","m90-10::3":"5/56044/1798895-new_mutants__1983_1st_series__089.jpeg","m90-11::0":"5/56044/2332778-wolverine__1988_1st_series__024.jpg","m90-12::0":"8/84205/4203669-1831932-amazing_spider_man__1963_1998_1st_series__332.jpg","m90-12::1":"11/117763/2898399-amazingspider_man333.jpg","m90-13::0":"0/4/50102-2870-65558-1-spectacular-spider-m.jpg","m90-13::1":"0/4/50103-2870-65559-1-spectacular-spider-m.jpg","m90-13::2":"0/4/50104-2870-65560-1-spectacular-spider-m.jpg","m90-13::3":"0/4/50105-2870-65561-1-spectacular-spider-m.jpg","m90-14::0":"0/4/29650-2128-32958-1-avengers-the.jpg","m90-14::1":"8/84205/3687395-%24_57.jpg","m90-14::2":"0/4/29803-2128-33132-1-avengers-the.jpg","m90-14::3":"8/84205/3687399-%24_57.jpg","m90-14::4":"0/4/29855-2128-33188-1-avengers-the.jpg","m90-14::5":"0/4/29961-2128-33308-1-avengers-the.jpg","m90-15::0":"0/4/30006-2128-33364-1-avengers-the.jpg","m90-16::0":"0/4/29673-2294-32981-1-thor.jpg","m90-16::1":"0/4/29778-2294-33098-1-thor.jpg","m90-16::2":"0/4/29807-2294-33136-1-thor.jpg","m90-16::3":"0/4/29879-2294-33212-1-thor.jpg","m90-16::4":"0/4/29910-2294-33255-1-thor.jpg","m90-16::5":"0/4/29986-2294-33333-1-thor.jpg","m90-16::6":"0/4/30010-2294-33368-1-thor.jpg","m90-17::0":"11/117763/2402428-captain_america__372___page_1.jpg","m90-17::1":"11/117763/2402430-captain_america__373___page_1.jpg","m90-17::2":"11/117763/2402443-captain_america__374___page_1.jpg","m90-17::3":"11/117763/2402442-captain_america__375___page_1.jpg","m90-17::4":"11/117763/2402454-captain_america__376___page_1.jpg","m90-17::5":"11/117763/2402453-captain_america__377___page_1.jpg","m90-17::6":"11/117763/2402456-captain_america__378___page_1.jpg","m90-18::0":"0/4/29658-2407-32966-1-iron-man.jpg","m90-18::1":"0/4/29760-2407-33080-1-iron-man.jpg","m90-18::2":"0/4/29863-2407-33196-1-iron-man.jpg","m90-18::3":"0/4/29970-2407-33317-1-iron-man.jpg","m90-18::4":"0/4/30067-2407-33428-1-iron-man.jpg","m90-18::5":"0/4/30160-2407-33534-1-iron-man.jpg","m90-19::0":"11/117763/3237733-amazing%20spider-man%20%23334%20-%20page%201.jpg","m90-19::1":"11/117763/3237740-amazing%20spider-man%20%23335%20-%20page%201.jpg","m90-19::2":"11/117763/3237741-amazing%20spider-man%20%23336%20-%20page%201.jpg","m90-19::3":"11/117763/3237748-amazing%20spider-man%20%23337%20-%20page%201.jpg","m90-19::4":"11/117763/3237753-amazing%20spider-man%20%23338%20-%20page%201.jpg","m90-19::5":"11/117763/3237758-amazing%20spider-man%20%23339%20-%20page%201.jpg","m90-20::0":"5/56044/1596256-5315331970_3a9c62fae0_b.jpg","m90-21::0":"0/4/29965-2045-33312-1-fantastic-four.jpg","m90-21::1":"0/4/30062-2045-33423-1-fantastic-four.jpg","m90-21::2":"0/4/30156-2045-33530-1-fantastic-four.jpg","m90-21::3":"0/4/30363-2045-33774-1-fantastic-four.jpg","m90-22::0":"5/56044/2423629-spider_man__1990__01a.jpeg","m90-22::1":"5/56044/2423635-spider_man__1990__02d.jpeg","m90-22::2":"5/56044/2423636-spider_man__1990__03d.jpeg","m90-22::3":"5/56044/2423637-spider_man__1990__04d.jpeg","m90-22::4":"5/56044/2423638-spider_man__1990__05d.jpeg","m90-23::0":"0/4/50106-2870-65562-1-spectacular-spider-m.jpg","m90-23::1":"0/4/50107-2870-65563-1-spectacular-spider-m.jpg","m90-23::2":"0/4/50108-2870-65564-1-spectacular-spider-m.jpg","m90-24::0":"0/4/49525-4250-64294-1-wolverine.jpg","m90-24::1":"0/4/49526-4250-64295-1-wolverine.jpg","m90-24::2":"0/4/49527-4250-64296-1-wolverine.jpg","m90-24::3":"0/4/49528-4250-64297-1-wolverine.jpg","m90-25::0":"0/4/50109-2870-65565-1-spectacular-spider-m.jpg","m90-26::0":"5/56044/1694928-amazing_spider_man__1963_1998_1st_series__340.jpeg","m90-26::1":"5/56044/1683075-amazing_spider_man__1963_1998_1st_series__341.jpeg","m90-26::2":"5/56044/1868086-amazing_spider_man__1963_1998_1st_series__342d.jpeg","m90-26::3":"5/56044/1694930-amazing_spider_man__1963_1998_1st_series__343.jpeg","m90-27::0":"5/56044/1596918-uncanny_x_men__1963__269.jpeg","m90-28::0":"5/56044/1656850-uncanny_x_men__1963__270.jpeg","m90-28::1":"5/56044/1798903-new_mutants__1983_1st_series__095.jpeg","m90-28::2":"5/56044/1703505-x_factor__1986_1st_series__60.jpeg","m90-28::3":"5/56044/1598021-uncanny_x_men__1963__271.png","m90-28::4":"5/56044/1798906-new_mutants__1983_1st_series__096.jpeg","m90-28::5":"5/56044/1703506-x_factor__1986_1st_series__61.jpeg","m90-29::0":"0/4/30444-2045-33871-1-fantastic-four.jpg"},"marvel2025":{"m25-01::0":"11/110017/9627336-wwww.jpg","m25-01::1":"11161/111615891/9663841-cover.jpg","m25-01::2":"11/110017/9701878-wwww.jpg","m25-01::3":"11/110017/9722038-wwww.jpg","m25-01::4":"11161/111615891/9751571-cover.jpg","m25-01::5":"11161/111615891/9817509-cover.jpg","m25-01::6":"11/110017/9859761-wwww.jpg","m25-01::7":"11/110017/9892337-wwww.jpg","m25-01::8":"11/110017/9917733-wwww.jpg","m25-02::0":"11/110017/9535008-wwww.jpg","m25-02::1":"11/110017/9547081-wwww.jpg","m25-02::2":"11/110017/9561139-wwww.jpg","m25-02::3":"11161/111615891/9577448-cover.jpg","m25-02::4":"11/110017/9592172-wwww.jpg","m25-02::5":"11/110017/9606479-wwww.jpg","m25-02::6":"11/110017/9627307-wwww.jpg","m25-02::7":"11/110017/9634743-wwww.jpg","m25-02::8":"11/110017/9655370-wwww.jpg","m25-02::9":"11/110017/9670375-wwww.jpg","m25-03::0":"11161/111615891/9642090-cover.jpg","m25-03::1":"11/110017/9670387-wwww.jpg","m25-03::2":"11/110017/9708173-wwww.jpg","m25-03::3":"11/110017/9729848-wwww.jpg","m25-03::4":"11/110017/9764041-wwww.jpg","m25-04::0":"11/110017/9701860-wwww.jpg","m25-04::1":"11/110017/9736797-wwww.jpg","m25-04::2":"11/110017/9757087-wwww.jpg","m25-04::3":"11/110017/9774746-wwww.jpg","m25-05::0":"11/110017/9634749-wwww.jpg","m25-05::1":"11/110017/9670382-wwww.jpg","m25-05::2":"11/110017/9708171-wwww.jpg","m25-05::3":"11/110017/9729844-wwww.jpg","m25-05::4":"11/110017/9764039-wwww.jpg","m25-06::0":"11161/111615891/9635343-cover.jpg","m25-06::1":"11/110017/9670411-wwww.jpg","m25-06::2":"11/110017/9708189-wwww.jpg","m25-06::3":"11/110017/9722049-wwww.jpg","m25-06::4":"11/110017/9729871-wwww.jpg","m25-07::0":"11/110017/9648372-wwww.jpg","m25-07::1":"11/110017/9686347-wwww.jpg","m25-07::2":"11/110017/9722026-wwww.jpg","m25-07::3":"11/110017/9743677-wwww.jpg","m25-07::4":"11/110017/9785076-wwww.jpg","m25-08::0":"11/110017/9670384-wwww.jpg","m25-08::1":"11/110017/9708172-wwww.jpg","m25-08::2":"11/110017/9736801-wwww.jpg","m25-08::3":"11/110017/9757094-wwww.jpg","m25-08::4":"11/110017/9799297-wwww.jpg","m25-09::0":"11/110017/9655381-wwww.jpg","m25-09::1":"11/110017/9693799-wwww.jpg","m25-09::2":"11/110017/9729861-wwww.jpg","m25-09::3":"11/110017/9757105-wwww.jpg","m25-09::4":"11/110017/9799305-wwww.jpg","m25-10::0":"11/110017/9642113-wwww.jpg","m25-10::1":"11/110017/9670406-wwww.jpg","m25-10::2":"11/110017/9708185-wwww.jpg","m25-10::3":"11/110017/9722040-wwww.jpg","m25-10::4":"11/110017/9743698-wwww.jpg","m25-10::5":"11/110017/9785095-wwww.jpg","m25-10::6":"11161/111615891/9817530-cover.jpg","m25-10::7":"11/110017/9859764-wwww.jpg","m25-10::8":"11161/111615891/9881671-cover.jpg","m25-10::9":"11161/111615891/9913065-cover.jpg","m25-11::0":"11161/111615891/9751582-cover.jpg","m25-11::1":"11/110017/9799315-wwww.jpg","m25-11::2":"11161/111615891/9843083-cover.jpg","m25-11::3":"11161/111615891/9869542-cover.jpg","m25-11::4":"11/110017/9902681-wwww.jpg","m25-12::0":"11/110017/9693808-wwww.jpg","m25-12::1":"11/110017/9729870-wwww.jpg","m25-12::2":"11/110017/9764054-wwww.jpg","m25-12::3":"11/110017/9785098-wwww.jpg","m25-12::4":"11161/111615891/9817588-cover.jpg","m25-12::5":"11/110017/9859770-wwww.jpg","m25-13::0":"11/110017/9686339-wwww.jpg","m25-13::1":"11/110017/9701853-wwww.jpg","m25-13::2":"11161/111615891/9716087-cover.jpg","m25-13::3":"11/110017/9729840-wwww.jpg","m25-13::4":"11/110017/9743675-wwww.jpg","m25-14::0":"11/110017/9774764-wwww.jpg","m25-14::1":"11/110017/9825227-wwww.jpg","m25-14::2":"11161/111615891/9843162-cover.jpg","m25-14::3":"11/110017/9875500-wwww.jpg","m25-15::0":"11/110017/9648379-wwww.jpg","m25-15::1":"11/110017/9648415-wwww.jpg","m25-15::2":"11/110017/9648392-wwww.jpg","m25-15::3":"11/110017/9655398-wwww.jpg","m25-15::4":"11/110017/9655396-wwww.jpg","m25-15::5":"11161/111615891/9663905-cover.jpg","m25-15::6":"11161/111615891/9663769-cover.jpg","m25-15::7":"11/110017/9670422-wwww.jpg","m25-16::0":"11/110017/9736804-wwww.jpg","m25-16::1":"11161/111615891/9751521-cover.jpg","m25-16::2":"11/110017/9764045-wwww.jpg","m25-16::3":"11/110017/9791758-wwww.jpg","m25-16::4":"11/110017/9825211-wwww.jpg","m25-17::0":"11/110017/9774766-wwww.jpg","m25-18::0":"11/110017/9799328-wwww.jpg","m25-18::1":"11161/111615891/9881723-cover.jpg","m25-18::2":"11161/111615891/9887440-cover.jpg","m25-18::3":"11/110017/9907479-wwww.jpg","m25-18::4":"11/110017/9927487-wwww.jpg","m25-18::5":"11161/111615891/9950405-cover.jpg","m25-19::0":"11161/111615891/9887588-cover.jpg","m25-20::0":"11/110017/9955815-wwww.jpg","m25-20::1":"11161/111615891/9967126-cover.jpg","m25-20::2":"11161/111615891/9991719-cover.jpg","m25-21::0":"11/110017/9961088-wwww.jpg","m25-22::0":"11/110017/9955811-wwww.jpg","m25-23::0":"11161/111615891/9985144-cover.jpg","m25-23::1":"11161/111615891/10016656-cover.jpg","m25-23::2":"11161/111615891/10048062-cover.jpg","m25-23::3":"11161/111615891/10060498-cover.jpg","m25-23::4":"11161/111615891/10087496-cover.jpg"},"dc1990":{}}};
 
     // =========================================================================
     // DC TRADE PAPERBACK COVERS (BIG VOLUME CARD)
@@ -2185,11 +2799,13 @@
     // STATE MANAGEMENT & LOCAL STORAGE
     // =========================================================================
     const STORAGE_KEY = 'dc_ultra_tracker_2025_2026_v1';
+    const DC_1990_KEY = 'dc_1990s_tracker_v1';
     const MARVEL_1990_KEY = 'marvel_1990s_tracker_v1';
     const MARVEL_2025_KEY = 'marvel_2025_tracker_v1';
     const ACTIVE_TRACK_KEY = 'reading_tracker_active_track_v1';
     const TRACK_KEYS = {
       dc: STORAGE_KEY,
+      dc1990: DC_1990_KEY,
       marvel1990: MARVEL_1990_KEY,
       marvel2025: MARVEL_2025_KEY
     };
@@ -2215,6 +2831,7 @@
 
     const trackStates = {
       dc: readProgress(STORAGE_KEY),
+      dc1990: readProgress(DC_1990_KEY),
       marvel1990: readProgress(MARVEL_1990_KEY),
       marvel2025: readProgress(MARVEL_2025_KEY)
     };
@@ -2230,6 +2847,7 @@
     };
 
     function activeData() {
+      if (activeTrackId === 'dc1990') return DC_1990_DATA;
       if (activeTrackId === 'marvel1990') return MARVEL_1990_DATA;
       if (activeTrackId === 'marvel2025') return MARVEL_2025_DATA;
       return READING_DATA;
@@ -2237,6 +2855,7 @@
 
     function loadState() {
       trackStates.dc = readProgress(STORAGE_KEY);
+      trackStates.dc1990 = readProgress(DC_1990_KEY);
       trackStates.marvel1990 = readProgress(MARVEL_1990_KEY);
       trackStates.marvel2025 = readProgress(MARVEL_2025_KEY);
       userState = trackStates[activeTrackId] || trackStates.dc;
@@ -2369,6 +2988,47 @@
     // =========================================================================
     // STYLED COMIC BOOK COVER GENERATOR (AUTHENTIC DC ALL IN / ABSOLUTE DRESS)
     // =========================================================================
+    function generateDc1990CoverHTML(item) {
+      const { bg1, bg2, accent, badge, icon } = item.coverTheme;
+      const issueCountLabel = item.issues.length === 1 ? '1 ISSUE' : `${item.issues.length} ISSUES`;
+
+      return `
+        <div class="w-32 sm:w-36 shrink-0 select-none">
+          <div class="relative aspect-[2/3] rounded-xl overflow-hidden comic-cover-shadow flex flex-col justify-between p-2.5 border border-white/15"
+               style="background: linear-gradient(155deg, ${bg1} 0%, ${bg2} 90%);">
+            <div class="absolute inset-0 opacity-15 pointer-events-none"
+                 style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 8px 8px;"></div>
+            <div class="relative z-10 flex items-center justify-between gap-1 border-b border-white/20 pb-1.5">
+              <div class="flex items-center gap-1">
+                <span class="w-5 h-5 rounded-full font-display font-extrabold text-[9px] flex items-center justify-center shadow" style="background:#0476F2;color:#fff;">
+                  DC
+                </span>
+                <span class="text-[9px] font-extrabold tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/50 text-white border border-white/15">
+                  ${badge}
+                </span>
+              </div>
+              <span class="text-[10px] font-bold text-white/90">#${item.order}</span>
+            </div>
+            <div class="relative z-10 my-auto text-center px-0.5">
+              <div class="text-3xl sm:text-4xl mb-1.5 drop-shadow-md">${icon}</div>
+              <div class="font-display font-bold text-xs sm:text-sm leading-tight uppercase tracking-tight text-white drop-shadow">
+                ${item.title.split(':')[0]}
+              </div>
+              ${item.title.includes(':') ? `
+                <div class="text-[9px] font-semibold uppercase tracking-wide mt-0.5 line-clamp-2" style="color: ${accent};">
+                  ${item.title.split(':')[1].trim()}
+                </div>
+              ` : ''}
+            </div>
+            <div class="relative z-10 pt-1.5 border-t border-white/20 flex items-center justify-between text-[9px] font-bold tracking-wider uppercase text-white/90">
+              <span class="truncate pr-1">${item.era}</span>
+              <span class="px-1.5 py-0.5 rounded bg-black/50 shrink-0" style="color: ${accent};">${issueCountLabel}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function generateMarvelCoverHTML(item) {
       const { bg1, bg2, accent, badge, icon } = item.coverTheme;
       const issueCountLabel = item.issues.length === 1 ? '1 ISSUE' : `${item.issues.length} ISSUES`;
@@ -2461,6 +3121,7 @@
     }
 
     function generateCoverHTML(item) {
+      if (activeTrackId === 'dc1990') return generateDc1990CoverHTML(item);
       if (activeTrackId !== 'dc') return generateMarvelCoverHTML(item);
       const drawn = generateDrawnCoverHTML(item);
       const record = (typeof TPB_COVERS !== 'undefined' && TPB_COVERS.volumes && TPB_COVERS.volumes[item.id]) || null;
@@ -2568,38 +3229,39 @@
       container.innerHTML = filtered.map(item => {
         const isVolRead = !!userState.completedVolumes[item.id];
         const checkedIssuesCount = item.issues.filter((_, idx) => !!userState.completedIssues[`${item.id}::${idx}`]).length;
-        const isDc = activeTrackId === 'dc';
-        const ultraUrl = isDc
+        const isDc2025 = activeTrackId === 'dc';
+        const useDcChrome = isDc2025 || activeTrackId === 'dc1990';
+        const ultraUrl = useDcChrome
           ? `https://www.dcuniverseinfinite.com/search?q=${encodeURIComponent(item.ultraSearch)}`
           : 'https://www.marvelcomicsapp.com/';
-        const linkLabel = isDc ? 'Open on DC Ultra' : 'Open in the Marvel app';
-        const linkClass = isDc
+        const linkLabel = useDcChrome ? 'Open on DC Ultra' : 'Open in the Marvel app';
+        const linkClass = useDcChrome
           ? 'no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dcBlue/15 hover:bg-dcBlue/25 text-sky-400 border border-dcBlue/30 text-xs font-semibold transition shrink-0 self-start'
           : 'no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-rose-200 border text-xs font-semibold transition shrink-0 self-start';
-        const linkStyle = isDc ? '' : 'background:rgba(236,29,36,0.15);border-color:rgba(236,29,36,0.45);';
-        const orderClass = isDc
+        const linkStyle = useDcChrome ? '' : 'background:rgba(236,29,36,0.15);border-color:rgba(236,29,36,0.45);';
+        const orderClass = useDcChrome
           ? 'inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-extrabold bg-dcBlue text-white shadow-sm'
           : 'inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-extrabold text-white shadow-sm';
-        const orderStyle = isDc ? '' : 'background:#EC1D24';
-        const recapClass = isDc
+        const orderStyle = useDcChrome ? '' : 'background:#EC1D24';
+        const recapClass = useDcChrome
           ? 'print-bg-light rounded-xl bg-slate-950/90 border-l-4 border-dcBlue p-4'
           : 'print-bg-light rounded-xl bg-slate-950/90 border-l-4 p-4';
-        const recapStyle = isDc ? '' : 'border-color:#EC1D24';
-        const recapLabelClass = isDc
+        const recapStyle = useDcChrome ? '' : 'border-color:#EC1D24';
+        const recapLabelClass = useDcChrome
           ? 'text-xs font-extrabold uppercase tracking-wider text-dcBlue'
           : 'text-xs font-extrabold uppercase tracking-wider';
-        const recapLabelStyle = isDc ? '' : 'color:#EC1D24';
+        const recapLabelStyle = useDcChrome ? '' : 'color:#EC1D24';
 
         const formatBadgeClass = item.format === 'TPB'
           ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
           : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
 
-        const formatBadgeText = !isDc
+        const formatBadgeText = !isDc2025
           ? '⚡ Single issues'
           : (item.format === 'TPB'
             ? '📚 TPB on Ultra'
             : '⚡ Single Issues on Ultra (30-Day Window)');
-        const readLabel = isDc
+        const readLabel = isDc2025
           ? (isVolRead ? 'Volume Completed ✓' : 'Mark Volume Read')
           : (isVolRead ? 'Story completed ✓' : 'Mark story read');
 
@@ -2832,7 +3494,7 @@
           btn.style.color = '';
           return;
         }
-        if (activeTrackId === 'dc') {
+        if (activeTrackId === 'dc' || activeTrackId === 'dc1990') {
           btn.className = 'track-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-dcBlue text-white whitespace-nowrap transition';
           btn.style.background = '';
           btn.style.color = '';
@@ -2845,22 +3507,23 @@
     }
 
     function applyTrackChrome() {
-      const isDc = activeTrackId === 'dc';
+      const isDc2025 = activeTrackId === 'dc';
+      const isMarvel = activeTrackId === 'marvel1990' || activeTrackId === 'marvel2025';
       document.body.dataset.track = activeTrackId;
       const icon = document.querySelector('link[rel="icon"]');
       if (icon) {
-        const iconBar = isDc ? '%230476F2' : '%23EC1D24';
+        const iconBar = isMarvel ? '%23EC1D24' : '%230476F2';
         icon.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090D16'/%3E%3Crect x='9' y='5' width='14' height='22' rx='2' fill='${iconBar}'/%3E%3C/svg%3E`;
       }
       paintTrackButtons();
-      document.getElementById('formatFilter').classList.toggle('hidden', !isDc);
-      document.getElementById('volumesWord').textContent = isDc ? 'Volumes' : 'Stories';
+      document.getElementById('formatFilter').classList.toggle('hidden', !isDc2025);
+      document.getElementById('volumesWord').textContent = isDc2025 ? 'Volumes' : 'Stories';
       const bar = document.getElementById('progressBarFill');
-      bar.style.backgroundImage = isDc ? '' : 'linear-gradient(to right, #EC1D24, #fb7185, #fbbf24)';
-      document.getElementById('progressPercent').style.color = isDc ? '' : '#EC1D24';
+      bar.style.backgroundImage = isMarvel ? 'linear-gradient(to right, #EC1D24, #fb7185, #fbbf24)' : '';
+      document.getElementById('progressPercent').style.color = isMarvel ? '#EC1D24' : '';
       const hint = document.getElementById('trackHint');
 
-      if (isDc) {
+      if (isDc2025) {
         document.title = 'DC All In & Absolute Era: Completionist Ultra Reading Tracker (2025–2026)';
         document.getElementById('brandLockup').innerHTML = DC_BRAND_HTML;
         document.getElementById('pageTitle').textContent = DC_TITLE_TEXT;
@@ -2873,6 +3536,19 @@
         document.getElementById('emptyCopy').textContent = DC_EMPTY_COPY;
         hint.classList.add('hidden');
         hint.textContent = '';
+      } else if (activeTrackId === 'dc1990') {
+        document.title = 'DC reading tracker: 1990';
+        document.getElementById('brandLockup').innerHTML = '<span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wider uppercase bg-dcBlue text-white">DC</span><span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold tracking-wider uppercase bg-sky-500/20 text-sky-300 border border-sky-500/30">1990</span>';
+        document.getElementById('pageTitle').textContent = 'DC reading tracker: 1990';
+        document.getElementById('pageSubtitle').textContent = 'Key story arcs from 1990, single issues only. The next year to add is 1991.';
+        document.getElementById('searchInput').placeholder = 'Search by title, character or issue number...';
+        document.getElementById('footerLine1').textContent = 'DC reading tracker · 1990. The next year to add is 1991.';
+        document.getElementById('footerLine2').textContent = 'This track is saved separately in this browser. Backup JSON covers every track. Each story link searches DC Universe Infinite.';
+        document.getElementById('emptyEmoji').textContent = '📖';
+        document.getElementById('emptyTitle').textContent = 'No matching stories found';
+        document.getElementById('emptyCopy').textContent = 'Try clearing your search or choosing another era.';
+        hint.classList.remove('hidden');
+        hint.textContent = 'Key 1990 arcs from the main DC books, not every comic that year. Story 1 is the briefing for where things stand. Cover pictures are not loaded yet. The next year to add is 1991.';
       } else if (activeTrackId === 'marvel1990') {
         document.title = 'Marvel reading tracker: 1990';
         document.getElementById('brandLockup').innerHTML = '<span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wider uppercase text-white" style="background:#EC1D24;">MARVEL</span><span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold tracking-wider uppercase bg-rose-500/20 text-rose-300 border border-rose-500/30">1990</span>';
@@ -2880,7 +3556,7 @@
         document.getElementById('pageSubtitle').textContent = 'Key story arcs from 1990, single issues only. The next year to add is 1991.';
         document.getElementById('searchInput').placeholder = 'Search by title, character or issue number...';
         document.getElementById('footerLine1').textContent = 'Marvel reading tracker · 1990. The next year to add is 1991.';
-        document.getElementById('footerLine2').textContent = 'This track is saved separately in this browser. Backup JSON covers all three tracks. Each story link opens the Marvel Comics app home page, because a search address could not be confirmed.';
+        document.getElementById('footerLine2').textContent = 'This track is saved separately in this browser. Backup JSON covers every track. Each story link opens the Marvel Comics app home page, because a search address could not be confirmed.';
         document.getElementById('emptyEmoji').textContent = '📖';
         document.getElementById('emptyTitle').textContent = 'No matching stories found';
         document.getElementById('emptyCopy').textContent = 'Try clearing your search or choosing another era.';
@@ -2893,7 +3569,7 @@
         document.getElementById('pageSubtitle').textContent = 'A checked starter list from 2025 onwards, single issues only. More will be added once each arc is confirmed.';
         document.getElementById('searchInput').placeholder = 'Search by title, character or issue number...';
         document.getElementById('footerLine1').textContent = 'Marvel reading tracker · 2025 onwards. A starter list, not the full line.';
-        document.getElementById('footerLine2').textContent = 'This track is saved separately in this browser. Backup JSON covers all three tracks. Each story link opens the Marvel Comics app home page, because a search address could not be confirmed.';
+        document.getElementById('footerLine2').textContent = 'This track is saved separately in this browser. Backup JSON covers every track. Each story link opens the Marvel Comics app home page, because a search address could not be confirmed.';
         document.getElementById('emptyEmoji').textContent = '📖';
         document.getElementById('emptyTitle').textContent = 'No matching stories found';
         document.getElementById('emptyCopy').textContent = 'Try clearing your search or choosing another era.';
@@ -2944,6 +3620,7 @@
         exported: new Date().toISOString(),
         tracks: {
           [STORAGE_KEY]: trackStates.dc,
+          [DC_1990_KEY]: trackStates.dc1990,
           [MARVEL_1990_KEY]: trackStates.marvel1990,
           [MARVEL_2025_KEY]: trackStates.marvel2025
         }
@@ -2982,14 +3659,14 @@
             userState = trackStates[activeTrackId];
             updateDashboardMetrics();
             renderList();
-            showToast("Progress restored for all three tracks.");
+            showToast("Progress restored. Tracks missing from the file were left as they are.");
           } else if (imported && typeof imported === 'object' && (imported.completedVolumes || imported.completedIssues)) {
             trackStates.dc = copyProgress(imported);
             writeTrack('dc');
             if (activeTrackId === 'dc') userState = trackStates.dc;
             updateDashboardMetrics();
             renderList();
-            showToast("DC progress restored from an older backup. Marvel tracks were left as they are.");
+            showToast("DC progress restored from an older backup. The other tracks were left as they are.");
           } else {
             showToast("Invalid JSON backup file.");
           }
@@ -3022,7 +3699,7 @@
     }
 
     function coverAccent() {
-      return activeTrackId === 'dc' ? '#0476F2' : '#EC1D24';
+      return (activeTrackId === 'marvel1990' || activeTrackId === 'marvel2025') ? '#EC1D24' : '#0476F2';
     }
 
     function coverPlaceholderMarkup() {
@@ -3144,7 +3821,7 @@
       setupFilterListeners();
       setupCoverLightbox();
       const savedTrack = localStorage.getItem(ACTIVE_TRACK_KEY);
-      const initial = (savedTrack === 'marvel1990' || savedTrack === 'marvel2025') ? savedTrack : 'dc';
+      const initial = (savedTrack === 'dc1990' || savedTrack === 'marvel1990' || savedTrack === 'marvel2025') ? savedTrack : 'dc';
       setTrack(initial, false);
     });
   </script>
