@@ -8,7 +8,7 @@ The page has four tracks:
 1. DC 2025 onwards. The existing list: 57 story entries and 326 tickable issue lines.
 2. DC from 1990 onwards, one year at a time. This branch has 1990 only: 83 story arcs and 274 issue lines. The next year to add is 1991.
 3. Marvel from 1990 onwards, one year at a time. This branch has 1990 only: 29 story arcs and 99 issue lines. The next year to add is 1991.
-4. Marvel 2025 onwards. A checked starter list: 23 story arcs and 114 issue lines. It is not the full line.
+4. Marvel 2025 onwards. A checked starter list: 26 story arcs and 117 issue lines. It is not the full line. On this tab, Event order shows the official One World Under Doom checklist for February and March 2025. Later official months are not copied in yet.
 
 Merging to main publishes the site. The DC 2025 track and both Marvel tracks are already on the live site. The DC 1990 track goes live when its pull request is merged.
 
@@ -31,7 +31,7 @@ Merging to main publishes the site. The DC 2025 track and both Marvel tracks are
 - DC 1990 key: `dc_1990s_tracker_v1`.
 - Marvel 1990 key: `marvel_1990s_tracker_v1`.
 - Marvel 2025 key: `marvel_2025_tracker_v1`.
-- The last track chosen is remembered under `reading_tracker_active_track_v1`. That key is not the progress.
+- The last track chosen is remembered under `reading_tracker_active_track_v1`. That key is not the progress. On Marvel 2025, the Story arcs / Event order choice is remembered under `reading_tracker_event_view_v1`. That key is not the progress either, and Backup JSON does not include it.
 - Ticks are saved by entry id and the issue's position in its list (for example `vol-01::0`, `d90-01::0` or `m90-01::0`). Never reorder or rename existing entries or issues. Some DC 2025 lines are ranges, such as `Deathstroke: The Terminator #1–5`, and each line is one tick. DC 1990 lines are single issues.
 - The completion percentage is based on finished entries, not on individual issues. The issue count is shown beside it.
 - 'Backup JSON' downloads all four tracks (still version 2, with the DC 1990 key added). 'Restore' replaces only the tracks that are in the file. An old DC-only backup still works: it replaces the DC 2025 track and leaves the others as they are. A backup from before the DC 1990 track leaves that track as it is. Tony should back up before any big update.
@@ -60,6 +60,15 @@ Flag for Tony: `vol-19` is titled Titans Vol. 3: Out of the Shadows. Comic Vine 
 5. Never invent results. Flag anything unverified, especially comic recaps and issue lists.
 6. Keep the UI clean, friendly and in British English.
 7. Keep the Status section up to date.
+
+## Status (6 Dec 2026, evening)
+- Marvel 2025 has an Event order for One World Under Doom, beside the existing story-arc list. February 2025 and March 2025 follow the official “Witness the Reign of Doom!” checklist from Tony’s copy, in that order. They are labelled official, with a short source note and a link to Marvel’s series reading list. That Marvel.com list is grouped by series, not month by month.
+- No month after March is shown as official. April onwards is an empty note. Later issues of One World Under Doom reprint the same checklist page, and those pages still need to be copied in. The story-arc list still has the later issues of each series.
+- Three checklist issues were not on the track. They are new entries at the end, so earlier ticks stay put: `m25-24` X-Factor (2024) #7, `m25-25` Weapon X-Men (2025) #1, and `m25-26` Storm (2024) #5. Their recaps follow Marvel’s solicits and have not been checked against the finished comics. Existing entry ids, issue order and storage keys are unchanged.
+- A tick in Event order uses the issue’s existing key. NYX #9 stays on `m25-15`, Amazing Spider-Man #69–70 stay on `m25-02`, and Fantastic Four #29–30 stay on `m25-03`. One tick updates both views.
+- Marvel 2025 is now 26 story arcs and 117 issue lines. The three new lines have public Comic Vine thumbnails. There is no API key in the repo.
+- On-sale dates in Event order were checked against a Marvel.com issue page, Marvel.com’s release calendar, or a Grand Comics Database on-sale date.
+- Tony should use Backup JSON on the live site before this is merged. Do not merge without Tony’s explicit OK.
 
 ## Status (6 Dec 2026)
 - DC 1990 covers are done: 274 of 274. `COVERS.tracks.dc1990` is filled. Swamp Thing #91–102 come from the Swamp Thing 1986 Comic Vine volume. Lists, entry ids, issue order and storage keys are unchanged. There is no API key in the repo.
