@@ -3,13 +3,14 @@
 ## What it is
 A one-page reading tracker for Tony's comics. Tony has short-term memory difficulties, so each entry's 'What You Need to Know Before Reading' recap is the most important part of the app.
 
-The page has three tracks:
+The page has four tracks:
 
 1. DC 2025 onwards. The existing list: 57 story entries and 326 tickable issue lines.
-2. Marvel from 1990 onwards, one year at a time. This branch has 1990 only: 29 story arcs and 99 issue lines. The next year to add is 1991.
-3. Marvel 2025 onwards. A checked starter list: 23 story arcs and 114 issue lines. It is not the full line.
+2. DC from 1990 onwards, one year at a time. This branch has 1990 only: 83 story arcs and 274 issue lines. The next year to add is 1991.
+3. Marvel from 1990 onwards, one year at a time. This branch has 1990 only: 29 story arcs and 99 issue lines. The next year to add is 1991.
+4. Marvel 2025 onwards. A checked starter list: 23 story arcs and 114 issue lines. It is not the full line.
 
-Merging to main publishes the site. The three tracks are already on the live site.
+Merging to main publishes the site. The DC 2025 track and both Marvel tracks are already on the live site. The DC 1990 track goes live when its pull request is merged.
 
 ## Where it lives
 - Code: https://github.com/pompeytony/DC-Tracker (public, branch main)
@@ -27,19 +28,20 @@ Merging to main publishes the site. The three tracks are already on the live sit
 ## How progress is saved
 - Only in the browser (localStorage). Separate for each device and browser.
 - DC key, unchanged: `dc_ultra_tracker_2025_2026_v1`.
+- DC 1990 key: `dc_1990s_tracker_v1`.
 - Marvel 1990 key: `marvel_1990s_tracker_v1`.
 - Marvel 2025 key: `marvel_2025_tracker_v1`.
 - The last track chosen is remembered under `reading_tracker_active_track_v1`. That key is not the progress.
-- Ticks are saved by entry id and the issue's position in its list (for example `vol-01::0` or `m90-01::0`). Never reorder or rename existing entries or issues. Some DC lines are ranges, such as `Deathstroke: The Terminator #1–5`, and each line is one tick.
+- Ticks are saved by entry id and the issue's position in its list (for example `vol-01::0`, `d90-01::0` or `m90-01::0`). Never reorder or rename existing entries or issues. Some DC 2025 lines are ranges, such as `Deathstroke: The Terminator #1–5`, and each line is one tick. DC 1990 lines are single issues.
 - The completion percentage is based on finished entries, not on individual issues. The issue count is shown beside it.
-- 'Backup JSON' downloads all three tracks (version 2). 'Restore' replaces what is in the file. An old DC-only backup still works: it replaces the DC track and leaves the Marvel tracks as they are. Tony should back up before any big update.
+- 'Backup JSON' downloads all four tracks (still version 2, with the DC 1990 key added). 'Restore' replaces only the tracks that are in the file. An old DC-only backup still works: it replaces the DC 2025 track and leaves the others as they are. A backup from before the DC 1990 track leaves that track as it is. Tony should back up before any big update.
 
 ## Cover thumbnails
 Each issue line shows a small cover from Comic Vine. Only public image links are stored, in a `COVERS` constant in index.html. There is no API key in the repo, and one must never be added.
 
-The shape is `{ base, note, tracks: { dc, marvel1990, marvel2025 } }`. Those track names are the same as `TRACK_KEYS`, so no extra mapping is used. A key is the same as a tick: `entryId::issueIndex`. For example, on the DC track, `vol-03::0` is Absolute Batman #1. The index is the position in that entry's `issues` array. The thumbnail address is `base` plus the stored path (about 104×160). The larger picture in the lightbox is that same address with `scale_avatar` replaced by `scale_medium`.
+The shape is `{ base, note, tracks: { dc, dc1990, marvel1990, marvel2025 } }`. Those track names are the same as `TRACK_KEYS`, so no extra mapping is used. The `dc1990` track is an empty object until the covers are refreshed. Those lines show the plain placeholder. A key is the same as a tick: `entryId::issueIndex`. For example, on the DC track, `vol-03::0` is Absolute Batman #1. The index is the position in that entry's `issues` array. The thumbnail address is `base` plus the stored path (about 104×160). The larger picture in the lightbox is that same address with `scale_avatar` replaced by `scale_medium`.
 
-`COVERS` has to be refreshed whenever issues are added or the order of an entry's issues changes. That includes the next Marvel year (1991). Reordering issues would point a cover at the wrong line. One DC line has no cover: `vol-36::6`, The Flash 2025 Annual #1. That line, and any picture that fails to load, shows a plain placeholder in the track colour (DC blue or Marvel red). Tapping a thumbnail opens the larger cover and does not change the tick.
+`COVERS` has to be refreshed whenever issues are added or the order of an entry's issues changes. That includes the DC 1990 list (no pictures yet) and the next year of either 1990s track (1991). Reordering issues would point a cover at the wrong line. One DC 2025 line has no cover: `vol-36::6`, The Flash 2025 Annual #1. Every DC 1990 line is in the same state until the refresh. That line, and any picture that fails to load, shows a plain placeholder in the track colour (DC blue or Marvel red). Tapping a thumbnail opens the larger cover and does not change the tick.
 
 ## Trade paperback covers
 The big volume card on the DC track shows a trade cover from Comic Vine. Only public image links are stored, in a `TPB_COVERS` constant in index.html. There is no API key. Marvel tracks are unchanged and still use the drawn card.
@@ -59,11 +61,21 @@ Flag for Tony: `vol-19` is titled Titans Vol. 3: Out of the Shadows. Comic Vine 
 6. Keep the UI clean, friendly and in British English.
 7. Keep the Status section up to date.
 
+## Status (5 Dec 2026)
+- DC 1990s track added, modelled on Marvel 1990. One year at a time. This version has 1990 only: 83 arcs, 274 issue lines. Storage key `dc_1990s_tracker_v1`. The first entries are `d90-01` onwards. Later cards use `d90-51` onwards. Those ids stay put. The displayed order numbers follow the reading order, so they are not the same as the id. The other tracks' ids, issue lists and storage keys are unchanged.
+- It is a reading order for 1990, not every comic with a 1990 cover date. The superhero year covers Superman (the three monthlies, plus Starman #28 because Krisis of the Krimson Kryptonite needs it), Batman, Detective Comics, Legends of the Dark Knight, Justice League America and Justice League Europe, the Flash, Green Lantern (Emerald Dawn's 1990 chapters and the new monthly), Wonder Woman, New Titans, the Five Years Later Legion, Doom Patrol, World's Finest, Green Arrow, Suicide Squad, L.E.G.I.O.N. '90, Hawkworld and The Demon. Story 1 is the spoiler-light briefing for where the DC Universe stands going into 1990.
+- Chapters cover-dated 1991 are left out on purpose. That includes Green Lantern #8, Legends of the Dark Knight #14–15 (the end of Prey), the later Detective Comics chapters of Dark Knight, Dark City, New Titans #72 onwards (the rest of Titans Hunt), Doom Patrol #40–41, Wonder Woman #50, the Robin mini-series, Hawkworld #7, The Demon #7, Suicide Squad #49, Swamp Thing #103, Animal Man #31, Sandman #22 onwards (the rest of Season of Mists), and The Books of Magic #2–4.
+- Sandman, Hellblazer, Swamp Thing, Animal Man and The Books of Magic are grouped after the superhero year. They were suggested for mature readers. Shade is not included.
+- Also still not listed, so this stays a reading order rather than a full catalogue: Captain Atom, Starman (except #28), Doctor Fate, Hawk and Dove, Firestorm, Checkmate, The Question, Blackhawk, Huntress, Lobo #1–2, and annuals that are not part of a listed story (including Adventures of Superman Annual #2, which the L.E.G.I.O.N. annual follows, Batman Annual #14, Detective Comics Annual #3, The Flash Special #1, the Justice League annuals, Legion of Super-Heroes Annual #1 and New Titans Annual #6). Green Arrow #34 is listed, but the title index gives it no story title, so the note does not describe a plot.
+- Cover thumbnails for the DC 1990 track are not loaded. `COVERS.tracks.dc1990` is empty, and every line uses the placeholder. Refresh the covers before calling the track finished. There is no API key in the repo.
+- The tab is 'DC 1990s →', second in the row. It uses the DC blue chrome and DC Universe Infinite search. The format filter stays hidden, as on the Marvel tracks. The page still remembers the last track.
+- The next DC year to add is 1991. Add it in its own pull request when Tony nears the end of 1990. The next Marvel year is still 1991, in its own pull request.
+
 ## Status (20 Nov 2026)
 - DC volume cards now show a Comic Vine trade cover from `TPB_COVERS` (public links only). 24 trades not yet on Comic Vine use the first-issue cover, tagged 'Issue #1 cover', and can be refreshed later. `vol-19` (Titans Vol. 3: Out of the Shadows) may be the wrong title: Comic Vine says 'Out of the Shadows' is Titans Vol. 1, and Vol. 3 is 'Hard Feelings'. The title was not changed. See Trade paperback covers.
 - Cover thumbnails are on every issue line, from public Comic Vine image links stored in `COVERS`. Lists, entry ids, issue order, names and storage keys are unchanged. One DC line has no picture: The Flash 2025 Annual #1 (`vol-36::6`). See Cover thumbnails.
 - DC track: still the default. The list is unchanged: 57 entries, 326 tickable issue lines (51 trades and 6 single-issue entries). The storage key is still `dc_ultra_tracker_2025_2026_v1`.
-- Three-track switch is on the live site. Tracks: 'DC 2025 →', 'Marvel 1990s →', 'Marvel 2025 →'. The page remembers the last one. Counts, the progress bar, Next up, era filters and search follow the selected track. The trade / single-issue filter is hidden on the Marvel tracks, because those lists are single issues only.
+- Three-track switch is on the live site as of this date. Tracks: 'DC 2025 →', 'Marvel 1990s →', 'Marvel 2025 →'. The page remembers the last one. Counts, the progress bar, Next up, era filters and search follow the selected track. The trade / single-issue filter is hidden on the Marvel tracks, because those lists are single issues only.
 - Marvel 1990: 29 arcs, 99 issue lines. Key arcs for Amazing Spider-Man, Spectacular Spider-Man, the 1990 Spider-Man series, Uncanny X-Men, X-Factor, New Mutants, Avengers, Fantastic Four, Thor, Captain America, Iron Man and Wolverine. It is not every issue published in 1990. Chapters cover-dated 1991 are left out on purpose, including the last three chapters of X-Tinction Agenda, the last three issues of Armor Wars II, and Fantastic Four #348–349.
 - The next Marvel year to add is 1991. Add it in its own pull request when Tony nears the end of 1990.
 - Marvel 2025 onwards: 23 arcs, 114 issue lines. A starter list covering One World Under Doom and its main tie-ins, the 2025 Amazing Spider-Man launch, X-Manhunt, the Giant-Size anniversary, Hellfire Vigil, the spine of Age of Revelation, and the opening of Shadows of Tomorrow. Later issues of the ongoing 2026 books are not listed yet.
